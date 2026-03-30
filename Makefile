@@ -17,11 +17,15 @@ UV_SYNC_NO_PROJECT ?= --no-install-project
 UV_SYNC_FROZEN = $(UV) sync --frozen $(UV_SYNC_EXTRAS) $(UV_SYNC_NO_PROJECT)
 ACTIVATE_RCFILE_TEMPLATE = [ -f /etc/bash.bashrc ] && . /etc/bash.bashrc\n[ -f ~/.bashrc ] && . ~/.bashrc\n. "%s/bin/activate"\n
 
-.PHONY: env dep activate fmt lint typecheck test check shell verify verify-lock clean paper
+.PHONY: env env-shell dep activate fmt lint typecheck test check shell verify verify-lock clean paper
 
 env e:
 	@set -euo pipefail
-	@$(MAKE) dep verify activate
+	@$(MAKE) dep verify
+
+env-shell:
+	@set -euo pipefail
+	@$(MAKE) env activate
 
 activate:
 	@exec $(SHELL) --rcfile <(printf '$(ACTIVATE_RCFILE_TEMPLATE)' "$(VENV_DIR)") -i
@@ -44,7 +48,7 @@ typecheck:
 test:
 	@$(PYTHON) -m pytest -q $(TEST_DIR)
 
-check: lint typecheck 
+check: lint typecheck test
 
 shell:
 	@exec $(NIX_SHELL)

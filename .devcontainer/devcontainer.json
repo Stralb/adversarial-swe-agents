@@ -27,5 +27,5 @@
       }
     }
   },
-  "postCreateCommand": "make env"
+  "postCreateCommand": "make dep verify"
 }

@@ -44,7 +44,7 @@ $$
 ## Quick Start
 
 1. Open this repository in VS Code Dev Containers (Dev Containers: Reopen in Container).
-2. Run `make env` to install and verify the environment.
+2. Run `make env` to install and verify the environment (or `make env-shell` to also open an activated shell).
 3. Run `make check` to run linting, type checking, and tests.
 4. Run `make paper` to compile [paper/main.tex](paper/main.tex#L1).
 5. Extend experiments in [code/src](code/src).
@@ -72,7 +72,8 @@ Install groups explicitly when needed:
 
 ## Command Reference
 
-- `make env`: install dependencies, verify lock consistency, and open an activated shell.
+- `make env`: install dependencies and verify lock consistency.
+- `make env-shell`: install dependencies, verify lock consistency, and open an activated shell.
 - `make dep`: sync Python dependencies.
 - `make check`: run lint, static typing, and tests.
 - `make verify`: validate lock consistency.

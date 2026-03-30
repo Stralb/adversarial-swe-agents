@@ -27,12 +27,12 @@ jobs:
         include:
           - target: code-quality
             runCmd: |
-              make env UV_SYNC_EXTRAS='--extra dev --extra experiments --extra plotting'
+              UV_SYNC_EXTRAS='--extra dev --extra experiments --extra plotting' make dep verify
               make check
             uploadPaper: false
           - target: paper-build
             runCmd: |
-              make env UV_SYNC_EXTRAS='--extra dev'
+              UV_SYNC_EXTRAS='--extra dev' make dep verify
               make paper
             uploadPaper: true
     name: ${{ matrix.target }}

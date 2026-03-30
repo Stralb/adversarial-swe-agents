@@ -3,9 +3,9 @@ name: CI
 on:
   push:
     branches:
-      - feature*
-      - update*
-      - bugfix*
+      - feature/*
+      - update/*
+      - bugfix/*
       - 'main'
   pull_request:
     branches: [ main ]

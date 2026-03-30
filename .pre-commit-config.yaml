@@ -1,6 +1,6 @@
 minimum_pre_commit_version: "3.7.0"
 default_language_version:
-  python: python3.11
+  python: python3
 exclude: ^paper/|^\.git/|^\.venv/
 
 repos:

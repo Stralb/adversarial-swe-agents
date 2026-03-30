@@ -46,7 +46,7 @@ typecheck:
 	@$(PYTHON) -m mypy $(CODE_DIR)
 
 test:
-	@$(PYTHON) -m pytest -q $(TEST_DIR)
+	@$(PYTHON) -m pytest -q $(TEST_DIR); ec=$$?; if [ $$ec -eq 5 ]; then echo "pytest: no tests collected; treating as success during bootstrap"; exit 0; else exit $$ec; fi
 
 check: lint typecheck test
 

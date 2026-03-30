@@ -61,7 +61,6 @@ verify-lock:
 
 paper p:
 	@set -euo pipefail
-	@mkdir -p $(PAPER_DIR)/build
 	@$(NIX_SHELL) --run 'cd $(PAPER_DIR) && tectonic $(PAPER_MAIN)'
 
 clean:

@@ -21,7 +21,10 @@ ACTIVATE_RCFILE_TEMPLATE = [ -f /etc/bash.bashrc ] && . /etc/bash.bashrc\n[ -f ~
 
 env e:
 	@set -euo pipefail
-	@$(MAKE) dep verify activate
+	@$(MAKE) dep verify
+	@if [ "$$GITHUB_ACTIONS" != "true" ]; then \
+	  $(MAKE) activate; \
+	fi
 
 activate:
 	@exec $(SHELL) --rcfile <(printf '$(ACTIVATE_RCFILE_TEMPLATE)' "$(VENV_DIR)") -i

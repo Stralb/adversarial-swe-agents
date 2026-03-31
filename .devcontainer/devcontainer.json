@@ -3,7 +3,7 @@
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",
 
   "cacheFrom": [
-    "ghcr.io/${localEnv:GITHUB_REPOSITORY}/devcontainer:stable"
+    "ghcr.io/stralb/adversarial-swe-agents/devcontainer:stable"
   ],
   "features": {
     "ghcr.io/devcontainers/features/python:1.8.0": {

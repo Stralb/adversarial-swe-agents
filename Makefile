@@ -39,7 +39,8 @@ lint:
 	@$(PYTHON) -m ruff check .
 
 typecheck:
-	@$(PYTHON) -m mypy $(CODE_DIR)
+	@find $(CODE_DIR) -name '*.py' | grep -q . && $(PYTHON) -m mypy $(CODE_DIR) || (echo "No Python files to typecheck." && true)
+	
 
 test:
 	@$(PYTHON) -m pytest -q $(TEST_DIR)

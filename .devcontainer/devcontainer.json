@@ -1,3 +1,6 @@
+  "containerEnv": {
+    "GITHUB_ACTIONS": "true"
+  },
 {
   "name": "Adversarial Research Workspace",
   "image": "mcr.microsoft.com/devcontainers/base:bookworm",

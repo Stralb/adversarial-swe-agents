@@ -1,3 +1,9 @@
+check-nix-perms:
+	@if [ -d /nix ] && ! [ -w /nix ]; then \
+	  echo "[WARNING] /nix is not writable by user $$(id -u -n). Nix may fail in single-user mode."; \
+	  ls -ld /nix; \
+	  exit 1; \
+	fi
 SHELL := /bin/bash
 .ONESHELL:
 
@@ -61,6 +67,7 @@ verify-lock:
 
 paper p:
 	@set -euo pipefail
+	$(MAKE) check-nix-perms
 	@mkdir -p $(PAPER_DIR)/build
 	@$(NIX_SHELL) --run 'cd $(PAPER_DIR) && tectonic $(PAPER_MAIN)'
 

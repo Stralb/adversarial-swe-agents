@@ -1,4 +1,5 @@
-{
+  {
+    "runArgs": ["--user", "root"],
   "containerEnv": {
     "GITHUB_ACTIONS": "true"
   },

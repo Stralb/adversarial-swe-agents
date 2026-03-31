@@ -51,9 +51,9 @@ jobs:
         uses: devcontainers/ci@v0.3
         with:
           configFile: .devcontainer/devcontainer.json
-          imageName: ghcr.io/${{ toLower(github.repository) }}/devcontainer
+          imageName: ghcr.io/stralb/adversarial-swe-agents/devcontainer
           imageTag: ${{ github.ref == 'refs/heads/main' && format('stable,sha-{0}', github.sha) || format('latest,sha-{0}', github.sha) }}
-          cacheFrom: ghcr.io/${{ toLower(github.repository) }}/devcontainer:stable
+          cacheFrom: ghcr.io/stralb/adversarial-swe-agents/devcontainer:stable
           push: filter
           refFilterForPush: refs/heads/main
           eventFilterForPush: push

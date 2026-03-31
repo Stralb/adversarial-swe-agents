@@ -17,11 +17,15 @@ UV_SYNC_NO_PROJECT ?= --no-install-project
 UV_SYNC_FROZEN = $(UV) sync --frozen $(UV_SYNC_EXTRAS) $(UV_SYNC_NO_PROJECT)
 ACTIVATE_RCFILE_TEMPLATE = [ -f /etc/bash.bashrc ] && . /etc/bash.bashrc\n[ -f ~/.bashrc ] && . ~/.bashrc\n. "%s/bin/activate"\n
 
-.PHONY: env dep activate fmt lint typecheck test check shell verify verify-lock clean paper
+.PHONY: env env-shell dep activate fmt lint typecheck test check shell verify verify-lock clean paper
 
 env e:
 	@set -euo pipefail
-	@$(MAKE) dep verify activate
+	@$(MAKE) dep verify
+
+env-shell:
+	@set -euo pipefail
+	@$(MAKE) env activate
 
 activate:
 	@exec $(SHELL) --rcfile <(printf '$(ACTIVATE_RCFILE_TEMPLATE)' "$(VENV_DIR)") -i
@@ -42,9 +46,9 @@ typecheck:
 	@$(PYTHON) -m mypy $(CODE_DIR)
 
 test:
-	@$(PYTHON) -m pytest -q $(TEST_DIR)
+	@$(PYTHON) -m pytest -q $(TEST_DIR); ec=$$?; if [ $$ec -eq 5 ]; then echo "pytest: no tests collected; treating as success during bootstrap"; exit 0; else exit $$ec; fi
 
-check: lint typecheck 
+check: lint typecheck test
 
 shell:
 	@exec $(NIX_SHELL)
@@ -57,7 +61,6 @@ verify-lock:
 
 paper p:
 	@set -euo pipefail
-	@mkdir -p $(PAPER_DIR)/build
 	@$(NIX_SHELL) --run 'cd $(PAPER_DIR) && tectonic $(PAPER_MAIN)'
 
 clean:

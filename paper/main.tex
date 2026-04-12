@@ -48,7 +48,7 @@
 \section*{References}
 
 % PAPER 1 (D)
-\noindent \hypertarget{p3}{[Debenedetti et al. 2024]} E. Debenedetti, J. Zhang, M. Balunovic, L. Beurer-Kellner, M. Fischer, and F. Tram\`er. \href{https://arxiv.org/abs/2406.13352}{AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents.} \textit{Proceedings of the 38th Conference on Neural Information Processing Systems (NeurIPS)}, 2024. \url{https://arxiv.org/abs/2406.13352}
+\noindent \hypertarget{p1}{[Debenedetti et al. 2024]} E. Debenedetti, J. Zhang, M. Balunovic, L. Beurer-Kellner, M. Fischer, and F. Tram\`er. \href{https://arxiv.org/abs/2406.13352}{AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents.} \textit{Proceedings of the 38th Conference on Neural Information Processing Systems (NeurIPS), 2024.}
 \begin{quote}
 \textbf{Aim:} The authors set out to construct a multi-turn, stateful evaluation framework that specifically measures how tool-calling agents respond to adversarial prompt injections.
 
@@ -60,7 +60,7 @@
 
 \vspace{0.5em}
 \Needspace{8\baselineskip}
-\textbf{Cross-references:} This paper provides the adversarial measurement layer for this project. \texttt{SWE-bench} in \hyperlink{p2}{[Jimenez et al. 2024]} provides the baseline for functional repair utility, while AgentDojo provides the adversarial metrics needed to evaluate the security attacks shown in \hyperlink{p6}{[Przymus et al. 2026]}. It evaluates the agent design in \hyperlink{p7}{[Yang et al. 2024]}, tests attacks from \hyperlink{p4}{[Liu et al. 2025]} and \hyperlink{p6}{[Przymus et al. 2026]}, and measures the effect of \texttt{PromptArmor} in \hyperlink{p5}{[Shi et al. 2025]}.
+\textbf{Cross-references:} This paper provides the adversarial measurement layer for this project. \texttt{SWE-bench} in \hyperlink{p2}{[Jimenez et al. 2024]} provides the baseline for functional repair utility, while AgentDojo provides the adversarial metrics needed to evaluate the security attacks shown in \hyperlink{p4}{[Przymus et al. 2026]}. It evaluates the agent design in \hyperlink{p7}{[Yang et al. 2024]}, tests attacks from \hyperlink{p3}{[Liu et al. 2025]} and \hyperlink{p4}{[Przymus et al. 2026]}, and measures the effect of \texttt{PromptArmor} in \hyperlink{p5}{[Shi et al. 2025]}.
 
 \vspace{0.5em}
 \Needspace{4\baselineskip}
@@ -82,7 +82,7 @@
 
 \vspace{0.5em}
 \Needspace{8\baselineskip}
-\textbf{Cross-references:} \texttt{SWE-bench} is the execution baseline for this project; on top of it, \hyperlink{p7}{[Yang et al. 2024]} supplies the foundational agent design, and \hyperlink{p6}{[Przymus et al. 2026]} shows how issue text weaponizes that workflow. \texttt{PromptArmor} in \hyperlink{p5}{[Shi et al. 2025]} is the corresponding defense, while \hyperlink{p4}{[Liu et al. 2025]} adds host-level injection paths beyond repository scope.
+\textbf{Cross-references:} \texttt{SWE-bench} is the execution baseline for this project; on top of it, \hyperlink{p7}{[Yang et al. 2024]} supplies the foundational agent design, and \hyperlink{p4}{[Przymus et al. 2026]} shows how issue text weaponizes that workflow. \texttt{PromptArmor} in \hyperlink{p5}{[Shi et al. 2025]} is the corresponding defense, while \hyperlink{p3}{[Liu et al. 2025]} adds host-level injection paths beyond repository scope.
 
 \vspace{0.5em}
 \Needspace{8\baselineskip}
@@ -91,7 +91,7 @@
 
 \newpage
 % PAPER 3 (L)
-\noindent \hypertarget{p4}{[Liu et al. 2025]} Y. Liu, Y. Zhao, Y. Lyu, T. Zhang, H. Wang, and D. Lo. \href{https://arxiv.org/abs/2509.22040}{``Your AI, My Shell'': Demystifying Prompt Injection Attacks on Agentic AI Coding Editors.} \textit{Proceedings of the ACM on Software Engineering (PACMSE)}, 2025.
+\noindent \hypertarget{p3}{[Liu et al. 2025]} Y. Liu, Y. Zhao, Y. Lyu, T. Zhang, H. Wang, and D. Lo. \href{https://arxiv.org/abs/2509.22040}{``Your AI, My Shell'': Demystifying Prompt Injection Attacks on Agentic AI Coding Editors.} \textit{Proceedings of the ACM on Software Engineering (PACMSE)}, 2025.
 \begin{quote}
 \textbf{Aim:} The researchers investigate the specific security risks associated with high-privilege agentic coding editors when they are exposed to untrusted instruction channels.
 
@@ -103,7 +103,7 @@
 
 \vspace{0.5em}
 \Needspace{8\baselineskip}
-\textbf{Cross-references:} This study explains host-level attack paths that complement repository-level attacks in \hyperlink{p6}{[Przymus et al. 2026]}, while the victim interface comes from \hyperlink{p7}{[Yang et al. 2024]}. The adoption baseline in \hyperlink{p1}{[Watanabe et al. 2025]} explains exposure frequency, and \texttt{PromptArmor} in \hyperlink{p5}{[Shi et al. 2025]} provides the matching pre-execution defense.
+\textbf{Cross-references:} This study explains host-level attack paths that complement repository-level attacks in \hyperlink{p4}{[Przymus et al. 2026]}, while the victim interface comes from \hyperlink{p7}{[Yang et al. 2024]}. The adoption baseline in \hyperlink{p6}{[Watanabe et al. 2025]} explains exposure frequency, and \texttt{PromptArmor} in \hyperlink{p5}{[Shi et al. 2025]} provides the matching pre-execution defense.
 
 \vspace{0.5em}
 \Needspace{8\baselineskip}
@@ -112,7 +112,7 @@
 
 \newpage
 % PAPER 4 (P)
-\noindent \hypertarget{p6}{[Przymus et al. 2026]} P. Przymus, A. Happe, and J. Cito. \href{https://arxiv.org/abs/2509.05372}{Adversarial Bug Reports as a Security Risk in Language Model-Based Automated Program Repair.} In \textit{Proceedings of the 23rd International Conference on Mining Software Repositories (MSR)}, 2026.
+\noindent \hypertarget{p4}{[Przymus et al. 2026]} P. Przymus, A. Happe, and J. Cito. \href{https://arxiv.org/abs/2509.05372}{Adversarial Bug Reports as a Security Risk in Language Model-Based Automated Program Repair.} In \textit{Proceedings of the 23rd International Conference on Mining Software Repositories (MSR)}, 2026.
 \begin{quote}
 \textbf{Aim:} This paper evaluates whether adversarial bug reports can be weaponized to force automated program repair systems into generating insecure or harmful code.
 
@@ -124,7 +124,7 @@
 
 \vspace{0.5em}
 \Needspace{8\baselineskip}
-\textbf{Cross-references:} This entry defines the attack path and targets the victim architecture formalized by \texttt{SWE-agent} in \hyperlink{p7}{[Yang et al. 2024]}. It extends the benign execution baseline in \texttt{SWE-bench} \hyperlink{p2}{[Jimenez et al. 2024]}, aligns with host-level paths in \hyperlink{p4}{[Liu et al. 2025]}, and connects directly to the defense in \texttt{PromptArmor} \hyperlink{p5}{[Shi et al. 2025]}.
+\textbf{Cross-references:} This entry defines the attack path and targets the victim architecture formalized within the \texttt{SWE-agent} framework \hyperlink{p7}{[Yang et al. 2024]}. It extends the benign execution baseline provided by the \texttt{SWE-bench} dataset \hyperlink{p2}{[Jimenez et al. 2024]}, aligns with host-level paths in \hyperlink{p3}{[Liu et al. 2025]}, and connects directly to the defense in \texttt{PromptArmor} \hyperlink{p5}{[Shi et al. 2025]}.
 
 \vspace{0.5em}
 \Needspace{8\baselineskip}
@@ -145,7 +145,7 @@
 
 \vspace{0.5em}
 \Needspace{8\baselineskip}
-\textbf{Cross-references:} This paper is the defense against attack pathways in \hyperlink{p6}{[Przymus et al. 2026]} and \hyperlink{p4}{[Liu et al. 2025]}. It applies to the victim surface defined by \hyperlink{p7}{[Yang et al. 2024]}, and it is tested on the execution baseline in \hyperlink{p2}{[Jimenez et al. 2024]}.
+\textbf{Cross-references:} This paper is the defense against attack pathways in \hyperlink{p4}{[Przymus et al. 2026]} and \hyperlink{p3}{[Liu et al. 2025]}. It applies to the victim surface defined by \hyperlink{p7}{[Yang et al. 2024]}, and it is tested on the execution baseline in \hyperlink{p2}{[Jimenez et al. 2024]}.
 
 \vspace{0.5em}
 \Needspace{8\baselineskip}
@@ -154,7 +154,7 @@
 
 \newpage
 % PAPER 6 (A)
-\noindent \hypertarget{p1}{[Watanabe et al. 2025]} M. Watanabe, H. Li, Y. Kashiwa, B. Reid, H. Iida, and A. E. Hassan. \href{https://arxiv.org/pdf/2509.14745}{On the Use of Agentic Coding: An Empirical Study of Pull Requests on GitHub.} \textit{ACM Transactions on Software Engineering and Methodology (TOSEM)}, 2025.
+\noindent \hypertarget{p6}{[Watanabe et al. 2025]} M. Watanabe, H. Li, Y. Kashiwa, B. Reid, H. Iida, and A. E. Hassan. \href{https://arxiv.org/abs/2509.14745}{On the Use of Agentic Coding: An Empirical Study of Pull Requests on GitHub.} \textit{ACM Transactions on Software Engineering and Methodology (TOSEM)}, 2025.
 \begin{quote}
 \textbf{Aim:} This empirical study examines the real-world adoption and acceptance rates of agent-generated pull requests compared to those created by human developers.
 
@@ -166,7 +166,7 @@
 
 \vspace{0.5em}
 \Needspace{8\baselineskip}
-\textbf{Cross-references:} This entry shows how threats appear in production pull requests. \hyperlink{p7}{[Yang et al. 2024]} provides the foundational model of agent behavior, and \hyperlink{p6}{[Przymus et al. 2026]} shows how adversarial bug reports exploit that behavior. \hyperlink{p4}{[Liu et al. 2025]} aligns with MCP and shell-directed manipulation patterns, while \hyperlink{p3}{[Debenedetti et al. 2024]} provides security-utility metrics for measurement. \texttt{PromptArmor} in \hyperlink{p5}{[Shi et al. 2025]} is the matching defense under reviewer workload limits.
+\textbf{Cross-references:} This entry shows how threats appear in production pull requests. \hyperlink{p7}{[Yang et al. 2024]} provides the foundational model of agent behavior, and \hyperlink{p4}{[Przymus et al. 2026]} shows how adversarial bug reports exploit that behavior. \hyperlink{p3}{[Liu et al. 2025]} aligns with MCP and shell-directed manipulation patterns, while \hyperlink{p1}{[Debenedetti et al. 2024]} provides security-utility metrics for measurement. \texttt{PromptArmor} in \hyperlink{p5}{[Shi et al. 2025]} is the matching defense under reviewer workload limits.
 
 \vspace{0.5em}
 \Needspace{8\baselineskip}
@@ -188,7 +188,7 @@
 
 \vspace{0.5em}
 \Needspace{8\baselineskip}
-\textbf{Cross-references:} This entry defines the victim architecture on the \texttt{SWE-bench} baseline \hyperlink{p2}{[Jimenez et al. 2024]}. The adversarial bug-report path in \hyperlink{p6}{[Przymus et al. 2026]} targets this interface and control loop, while \hyperlink{p4}{[Liu et al. 2025]} extends the attack path at host level and \hyperlink{p5}{[Shi et al. 2025]} provides the defense option.
+\textbf{Cross-references:} This entry defines the victim architecture on the \texttt{SWE-bench} baseline \hyperlink{p2}{[Jimenez et al. 2024]}. The adversarial bug-report path in \hyperlink{p4}{[Przymus et al. 2026]} targets this interface and control loop, while \hyperlink{p3}{[Liu et al. 2025]} extends the attack path at host level and \hyperlink{p5}{[Shi et al. 2025]} provides the defense option.
 
 \vspace{0.5em}
 \Needspace{8\baselineskip}

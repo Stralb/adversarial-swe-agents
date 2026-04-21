@@ -1,11 +1,13 @@
 \documentclass[11pt, a4paper]{article}
 
-\usepackage[a4paper, margin=0.9in]{geometry}
+\usepackage[a4paper, top=0.75in, bottom=0.75in, left=0.75in, right=0.75in, headsep=0.2in, footskip=0.3in]{geometry}
 \usepackage[numbers,square,sort&compress]{natbib}
 \bibpunct{[}{]}{,}{n}{}{,}
 \let\cite\citep
 \usepackage{amsmath,amssymb,amsfonts}
 \usepackage{algorithmic}
+\usepackage{booktabs}
+\usepackage{wasysym}
 \usepackage{graphicx}
 \usepackage{textcomp}
 \usepackage{xcolor}
@@ -248,6 +250,55 @@ Current research establishes that adversarial context poisoning severely comprom
 Traditional empirical monitoring exacerbates this gap by focusing narrowly on explicit code fixes, systematically discarding the broader linking behavior between issues and pull requests \citep{pr_graph_topologies_2024}. To capture the true scope of adversarial manipulation, future detection frameworks must adopt a topology-aware approach. The literature indicates that capturing the complete interaction graph, including raw repository telemetry and retrieved context, is necessary to trace how malicious intake steers agent execution and bypasses downstream review \citep{your_ai_my_shell_2025,agentic_coding_github_2026}. 
 
 The academic community currently lacks the operational evidence required to design robust, ecosystem-wide defenses. Moving forward, research must prioritize causal measurement over isolated exploit generation. Generating a rigorously verified dataset of in-the-wild malicious issues remains a critical next step to accurately classify attacker disguise, measure threat prevalence, and quantify the operational harm inflicted on automated software engineering pipelines.
+
+\begin{table}[htbp]
+\centering
+\caption{A Literature Matrix of Empirical and Security Blind Spots in Autonomous Agent Research}
+\label{tab:literature_gap}
+
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Reference \& Category} & \textbf{1. Autonomous} & \textbf{2. Adversarial} & \textbf{3. In-the-Wild} & \textbf{4. Human} & \textbf{5. Adversarial} \\
+& \textbf{Execution} & \textbf{Threats} & \textbf{Mining} & \textbf{Governance} & \textbf{Camouflage} \\ \midrule
+
+\multicolumn{6}{@{}l}{\textbf{Group I Agentic Architectures \& Benchmarks}} \\ \cmidrule{1-6}
+\cite{swe_bench_2024} SWE-bench & \CIRCLE & \Circle & \Circle & \Circle & \Circle \\
+\cite{swe_agent_2024} SWE-agent & \CIRCLE & \Circle & \Circle & \Circle & \Circle \\
+\cite{autocoderover_2024} AutoCodeRover & \CIRCLE & \Circle & \Circle & \Circle & \Circle \\
+\cite{openhands_2025} OpenHands & \CIRCLE & \Circle & \Circle & \Circle & \Circle \\
+\cite{trae_agent_2025} Trae Agent & \CIRCLE & \Circle & \Circle & \Circle & \Circle \\ \addlinespace
+
+\multicolumn{6}{@{}l}{\textbf{Group II Adversarial Exploits \& Guardrails}} \\ \cmidrule{1-6}
+\cite{agentdojo_2024} AgentDojo & \CIRCLE & \CIRCLE & \Circle & \Circle & \Circle \\
+\cite{adv_bug_reports_2026} Adversarial Bug Reports & \CIRCLE & \CIRCLE & \Circle & \Circle & \LEFTcircle \\
+\cite{your_ai_my_shell_2025} ``Your AI, My Shell'' & \CIRCLE & \CIRCLE & \Circle & \Circle & \Circle \\
+\cite{agentarmor_2025} AgentArmor & \CIRCLE & \CIRCLE & \Circle & \Circle & \Circle \\
+\cite{promptarmor_2025} PromptArmor & \CIRCLE & \CIRCLE & \Circle & \Circle & \Circle \\ \addlinespace
+
+\multicolumn{6}{@{}l}{\textbf{Group III Pre-Agent GitHub Ecosystems}} \\ \cmidrule{1-6}
+\cite{msr_user_ask_2023} GitHub Issues Study & \Circle & \Circle & \CIRCLE & \CIRCLE & \LEFTcircle \\
+\cite{good_first_issues_2020} Good First Issues & \Circle & \Circle & \CIRCLE & \CIRCLE & \LEFTcircle \\
+\cite{pr_graph_topologies_2024} PR-Issue Topologies & \Circle & \Circle & \CIRCLE & \CIRCLE & \Circle \\ \addlinespace
+
+\multicolumn{6}{@{}l}{\textbf{Group IV Agentic Integration (The Bridge)}} \\ \cmidrule{1-6}
+\cite{ai_teammates_2025} AIDev / SE 3.0 & \CIRCLE & \Circle & \CIRCLE & \CIRCLE & \Circle \\
+\cite{agentic_coding_github_2026} Agentic Coding PRs & \CIRCLE & \Circle & \CIRCLE & \CIRCLE & \Circle \\ \addlinespace
+
+\midrule
+\textbf{The Proposed Project} & \CIRCLE & \CIRCLE & \CIRCLE & \CIRCLE & \CIRCLE \\
+\bottomrule
+\end{tabular}%
+}
+
+\vspace{1.5ex}
+\centering
+\small
+\begin{tabular}{@{}cl@{\qquad}cl@{\qquad}cl@{}}
+\CIRCLE & Primary Focus & \LEFTcircle & Partial Focus & \Circle & Not Addressed \\
+\end{tabular}
+\end{table}
+
 \clearpage
 \section{\textbf{A Unified Threat and Defense Lifecycle}}
 
@@ -273,6 +324,6 @@ Once inside, attackers weaponize the agent's own retrieval mechanisms and expand
 The proposed research will implement the topology-aware scanning pipeline outlined in Section~8 and deploy it across live GitHub environments. The primary goal is to empirically discover, classify, and characterize these adversarial threats across the full spectrum of ingestion, retrieval, execution, and governance \citep{agentic_coding_github_2026,pr_graph_topologies_2024,adv_bug_reports_2026}. By shifting the focus away from isolated benchmark performance and toward ecosystem-wide causal measurement, this research will produce the operational evidence required to design robust detection systems, reform review policies, and strategically place defenses within live operational workflows \citep{ai_teammates_2025,agentarmor_2025}.
 
 \clearpage
-\bibliographystyle{plain}
+\bibliographystyle{unsrtnat}
 \bibliography{references}
 \end{document}

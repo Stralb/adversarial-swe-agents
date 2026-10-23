@@ -1,43 +1,49 @@
-# Reproducing the analysis
+# Reproduction notes
 
-## Included inputs
+## What is included
 
-The `data/` folder contains the aggregate C6 paired comparisons, C1/C2 cohort metadata, indexed C6/C7 pathway summaries, and a bootstrap consistency reference. The original per-case CSV files and the frozen SQLite database are not included.
+- `data/matched_aggregates.json`: paired category matrices, discordant binary counts, and source-reported delay results.
+- `data/cohort_lineage.json`: source-recorded cohort and matching totals.
+- `data/pathway_aggregates.json` and `data/bootstrap_reference.json`: indexed checks and sensitivity references.
+- `src/`, `scripts/`, and `ui/`: the recovered miner and inspection implementation.
+- `analysis/`: offline checks for recorded counts and separately supplied original files.
 
-The miner source was recovered from the 20 October 2026 source snapshot. Original miner modules are retained, with one review-interface import updated after a directory cleanup. Some later analysis scripts have updated paths to the included aggregate files.
+The recovered miner was obtained from a 20 October 2026 source candidate. It is not independently established that these exact source bytes produced every historical scanner result. The original frozen SQLite database, row-level annotations, scanner outputs, query packs, and runtime environment are not included.
 
-## Available commands
-
-Recalculate eight matched tests from the included aggregates and compare all nine recorded p-values:
-
-```bash
-python3 -m analysis.reproduce_matched --check
-```
-
-Check the recorded population accounting:
+## Offline checks
 
 ```bash
-python3 -m analysis.cluster_stage_lineage audit-recorded
+make check
 ```
 
-With an authorized original C6 paired master CSV staged outside the checkout, recalculate all nine tests:
+This runs syntax validation, recalculates eight paired tests from the bundled aggregate tables, checks the recorded cohort arithmetic, and executes a selected set of unit tests. The ninth paired test is checked against its historical reported p-value, not recalculated from the aggregate file.
+
+The individual commands are:
 
 ```bash
-python3 -m analysis.c6_full_original_190_pair_nine_tests --original-pair-master /path/to/C6_MATCHED_PAIR_MASTER_190.csv
+python3 -m analysis.matched_results --check
+python3 -m analysis.cohort_lineage audit-recorded
+python3 -m unittest discover -s tests -p 'test_matched_results.py' -v
 ```
 
-Run the included regression tests:
+The cohort command checks the consistency of recorded totals. It does not read the original database or rerun the original cohort-selection process.
+
+With an authorized copy of the original 190-pair CSV staged outside the repository, run:
 
 ```bash
-python3 -m unittest discover -s tests -p 'test_reproduce_matched.py' -v
+python3 -m analysis.pair_level_replay --original-pair-master /path/to/C6_MATCHED_PAIR_MASTER_190.csv
 ```
 
-## Historical routing limitations
+The program checks the file shape and size and recalculates the nine paired tests. Its newly computed hash is not an authenticated match to the original without a trusted independent source digest.
 
-Two existing miner helper functions have known applicability errors. `has_any_applicable_downstream_worker` counts the `artifact_profile` metadata field as if it were a scanner route. `has_primary_applicable_downstream_worker` treats a missing `ci_security` route as applicable. The matching tests document these as expected failures. The recovered miner logic is unchanged so the original study code can be inspected. Any new collection should fix these predicates and separately measure their effect on sample selection.
+For the original cohort and matching CSVs, use `python3 -m analysis.cohort_lineage verify-staged-c1-c2` with the two required local paths. The existing matcher can be audited, but the optimizer that selected those matches and the scanner runs that produced the labels are not reconstructed here.
 
-## Limits
+## Known limits
 
-The aggregate test computes five Stuart-Maxwell and three exact McNemar statistics. The ninth, the Wilcoxon comparison, is checked against its historical result because the signed per-pair delays are not in the included aggregate tables.
+The original miner has two scanner-applicability errors. One helper counts `artifact_profile` metadata as a scanner route. Another treats a missing `ci_security` route as applicable. The tests record these as expected failures. The collection logic is preserved for historical comparison; future collection should correct the functions and evaluate the effect on inclusion.
 
-Original scanner binaries, query packs, SARIF baselines, per-case labels, and the frozen database are still required for end-to-end replication. The miner's dependency file contains version ranges rather than a locked historical environment. Cluster-specific paths may remain in historical execution code. Use a separate database and working directory for new experiments.
+The distributed runtime also contains cluster-specific assumptions and references to Slurm launch files that are not included in this release. Local syntax checks do not establish that the cluster runtime works in a new environment. The dependency requirements are not an exact historical lockfile.
+
+Collection, scanning, and database initialization can write data. Run them only against an isolated database. None of the offline analysis commands above require a GitHub token or execute scanners.
+
+The materials under `literature/` are earlier coursework and research notes. They are not the manuscript reporting these results.

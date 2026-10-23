@@ -1,27 +1,41 @@
 # Methods and results
 
-## Study design
+## Study population
 
-The recorded dataset contains 3,809 linked issue-to-PR workflows, including 192 scanner-positive workflows. The matched comparison uses 190 positive workflows, each paired with one scanner-negative control. There are 115 same-repository matches and 75 cross-repository matches.
+The source-recorded cohort contains 3,809 linked GitHub issue-to-pull-request workflows. Under the original scanner-opportunity rules, 192 workflows were classified as scanner-positive and 3,617 as potential controls.
 
-The unit of analysis is a matched workflow pair. The separate producing-change and root analyses have different units: 455 mapped changes in 191 workflows, grouped into 342 roots.
+The matched analysis uses 190 distinct positive workflows, each paired with one scanner-negative workflow. Two positives were unmatched. Source records describe one-to-one matching without replacement. Of the 190 pairs, 115 are within the same repository with a compatible scanner-opportunity superset; 75 use a control from another repository with the same scanner-opportunity signature. The recorded matching procedure uses time and change-size restrictions, but the original matching optimizer is not included here.
 
-## Statistical analysis
+The workflow pair is the unit of analysis for the comparisons below. The separate code-change analysis records 455 producing changes in 191 workflows, grouped into 342 implementation roots. These are different populations and must not be treated as interchangeable denominators.
 
-Five categorical comparisons use Stuart-Maxwell tests. Three binary comparisons use exact McNemar tests. The issue-to-PR delay comparison uses a paired Wilcoxon signed-rank test. The nine-test family is adjusted using Holm's method.
+## Paired comparisons
 
-Review status has 189 complete pairs, prior repository activity has 187, and the remaining comparisons have 190.
+Five categorical comparisons use Stuart-Maxwell marginal-homogeneity tests. Three binary comparisons use two-sided exact McNemar tests. Issue-to-PR delay uses the paired Wilcoxon signed-rank test. Holm adjustment is applied across the nine primary comparisons.
 
-## Main results
+| Comparison | Complete pairs | Paired p | Holm-adjusted p |
+| --- | ---: | ---: | ---: |
+| Issue purpose | 190 | 0.097193 | 0.680348 |
+| Instruction specificity | 190 | 0.000520 | 0.004681 |
+| PR goal alignment | 190 | 0.001019 | 0.008149 |
+| Implementation category | 190 | 0.119524 | 0.717141 |
+| Formal human review | 189 | 0.418754 | 1.000000 |
+| Issue-to-PR delay | 190 | 0.241232 | 1.000000 |
+| Same issue and PR author | 190 | 1.000000 | 1.000000 |
+| Prior requester activity | 187 | 0.335558 | 1.000000 |
+| Primary coding agent or tool | 190 | 0.219011 | 1.000000 |
 
-| Measure | Scanner-positive | Control |
-| --- | ---: | ---: |
-| Explicit issue instruction | 121/190 (63.7%) | 148/190 (77.9%) |
-| Issue suggests a solution | 33/190 (17.4%) | 9/190 (4.7%) |
-| PR aligned with issue goal | 160/190 (84.2%) | 183/190 (96.3%) |
+The repository recalculates the five categorical and three binary tests from paired aggregate tables. The delay p-value is carried from the historical result because its 190 signed differences are not in the bundled aggregate data.
 
-Instruction specificity differs in the full matched sample (paired p = 0.000520, Holm-adjusted p = 0.004681). Goal alignment also differs (paired p = 0.001019, Holm-adjusted p = 0.008149).
+## Main associations
 
-In the same-repository subset, the source-reported instruction-specificity p-value is about 0.00645. Goal alignment is less stable at about 0.077. The remaining seven primary comparisons were not statistically significant at 0.05.
+Explicit instructions occur in 121 of 190 positive issues (63.7%) and 148 of 190 matched controls (77.9%). The positive issues suggest a solution in 33 cases (17.4%), compared with 9 controls (4.7%). The instruction-specificity association remains in the reported same-repository analysis (p approximately 0.00645).
 
-These are observational associations. Matching does not remove all differences in task difficulty, repository conventions, or scanner coverage. The results do not establish that issue wording caused a warning or that a warning corresponds to a confirmed vulnerability.
+The PR is coded as aligned with the issue goal in 160 of 190 positives (84.2%) and 183 of 190 controls (96.3%). The reported same-repository analysis is weaker (p approximately 0.077), so this association warrants additional caution.
+
+The other seven primary comparisons do not reach p < 0.05 in the original paired analysis. Nonsignificance does not demonstrate equivalence.
+
+## Interpretation
+
+The comparisons are observational. Task complexity, repository conventions, uneven scanner opportunity, and other unmeasured differences may affect the results. The tests do not establish that issue wording caused any finding or that an issue edit would prevent it.
+
+Scanner-positive refers to the study's recorded warning criterion. Neither exploitability nor malicious intent follows from this label. The input records and scanner baselines need separate verification before publication-level claims.

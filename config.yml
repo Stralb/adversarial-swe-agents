@@ -193,7 +193,7 @@ ai_markers:
     - agent-generated
 
 ui:
-  page_title: "Malicious Issue Miner"
+  page_title: "Issue-PR Security Study"
   rows_per_page: 50
 
 workers:

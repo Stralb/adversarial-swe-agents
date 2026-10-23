@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from ui.views.overview_fast import (
+from ui.views.overview import (
     _mining_scope_summary,
 )
 

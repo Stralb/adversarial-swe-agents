@@ -157,7 +157,7 @@ ai_markers:
   - Generated with Claude Code
   medium_confidence: []
 ui:
-  page_title: Malicious Issue Miner
+  page_title: Issue-PR Security Study
   rows_per_page: 50
 workers:
   idle_seconds: 10

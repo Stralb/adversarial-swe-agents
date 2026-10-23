@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 import sys
 
-from analysis.cluster_stage_lineage import (
+from analysis.cohort_lineage import (
     StageEvidenceError, _csv_rows, audit_recorded, load_recorded, require,
 )
 

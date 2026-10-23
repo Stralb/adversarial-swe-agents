@@ -5,7 +5,7 @@ import unittest
 from ui.views.case_review import (
     ROUTE_TO_SCANNER,
 )
-from ui.views.overview import (
+from ui.views.scanner_progress import (
     CHEAP_SCANNERS,
     TRACKED_SCANNERS,
     _scan_progress_data,

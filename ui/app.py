@@ -26,7 +26,7 @@ from src.db.database import Database
 from src.pipeline.case_exporter import database_export_zip
 from src.settings import load_settings
 from ui.views.case_review import render_case_review
-from ui.views.overview_fast import render_overview_fast
+from ui.views.overview import render_overview
 from ui.views.scanner_insights import render_scanner_insights
 from ui.views.research_insights import render_pattern_insights
 from ui.views.analytics import render_analytics_tabs
@@ -87,7 +87,7 @@ if (
     ).init_schema(
         ROOT / "src" / "db" / "schema.sql"
     )
-st.set_page_config(page_title=settings.config.get("ui", {}).get("page_title", "Malicious Issue Miner"), layout="wide", page_icon="🛡️")
+st.set_page_config(page_title=settings.config.get("ui", {}).get("page_title", "Issue-PR Security Study"), layout="wide", page_icon="🛡️")
 
 st.markdown("""
 <style>
@@ -355,7 +355,7 @@ with st.sidebar:
     st.caption(f"DB: {settings.db_path.name}")
 
 if selected == "Overview":
-    render_overview_fast(settings)
+    render_overview(settings)
 
 elif selected == "Runtime":
     render_distributed_runtime(settings)

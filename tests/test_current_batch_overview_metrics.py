@@ -8,7 +8,7 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
-from ui.views.overview_fast import (
+from ui.views.overview import (
     _mining_scope_summary,
 )
 

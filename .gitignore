@@ -42,9 +42,9 @@ codeql-db*/
 slurm-*.out
 *.log
 *.pid
-paper/main.pdf
-paper/*.aux
-paper/*.log
-paper/*.bbl
-paper/*.blg
+literature/main.pdf
+literature/*.aux
+literature/*.log
+literature/*.bbl
+literature/*.blg
 .DS_Store

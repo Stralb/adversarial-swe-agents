@@ -12,7 +12,7 @@ help:
 	@printf 'ui       Launch the case review interface\n'
 
 setup:
-	$(PYTHON) -m pip install pytest requests PyYAML python-dotenv packaging langdetect
+	$(PYTHON) -m pip install pytest pytest-timeout requests PyYAML python-dotenv packaging langdetect
 
 install:
 	$(PYTHON) -m pip install -r requirements.txt
@@ -27,7 +27,7 @@ check:
 	$(MAKE) test
 
 test:
-	$(PYTHON) -m pytest -q \
+	$(PYTHON) -m pytest -vv --timeout=20 \
 		tests/test_ai_markers.py tests/test_dependency_diff.py \
 		tests/test_issue_linker.py tests/test_upstream_features.py \
 		tests/test_filters.py tests/test_tool_applicability.py \

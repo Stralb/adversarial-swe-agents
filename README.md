@@ -13,6 +13,7 @@ Code and analysis for an observational study of GitHub issues and pull requests 
 | `analysis/` | Cohort checks, paired comparisons, and source-data verification |
 | `data/` | Aggregate results and recorded cohort metadata |
 | `ui/` | Case inspection interface |
+| `paper/` | Current ACM Small manuscript and bibliography |
 | `tests/` | Miner and analysis tests |
 | `literature/` | Earlier reading notes and literature review, not the current manuscript |
 
@@ -34,6 +35,19 @@ To inspect the paired results directly:
 ```bash
 python3 -m analysis.matched_results --check
 ```
+
+## Manuscript
+
+The research manuscript is in [`paper/main.tex`](paper/main.tex). It contains the complete text and methodology figure in one LaTeX source file. Bibliography entries are maintained in [`paper/references.bib`](paper/references.bib).
+
+Use `paper/main.tex` as the main document in Overleaf. For a local build with the ACM class, BibTeX and LaTeX installed:
+
+```bash
+cd paper
+latexmk -pdf main.tex
+```
+
+The compiled PDF and template package files are not committed.
 
 ## Running the miner
 

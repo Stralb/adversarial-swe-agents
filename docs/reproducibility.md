@@ -40,7 +40,7 @@ For the original cohort and matching CSVs, use `python3 -m analysis.cohort_linea
 
 ## Known limits
 
-The original miner has two scanner-applicability errors. One helper counts `artifact_profile` metadata as a scanner route. Another treats a missing `ci_security` route as applicable. The tests record these as expected failures. The collection logic is preserved for historical comparison; future collection should correct the functions and evaluate the effect on inclusion.
+The original miner has two scanner-applicability errors. One helper counts `artifact_profile` metadata as a scanner route. Another treats a missing `ci_security` route as applicable. The tests record these as expected failures. The collection logic is preserved for historical comparison; future collection should correct the functions and evaluate the effect on inclusion. The older worker-pipeline tests also assume a different scanner schedule and sleep mechanism; they are retained for reconciliation but are not part of the current CI test selection.
 
 The distributed runtime also contains cluster-specific assumptions and references to Slurm launch files that are not included in this release. Local syntax checks do not establish that the cluster runtime works in a new environment. The dependency requirements are not an exact historical lockfile.
 

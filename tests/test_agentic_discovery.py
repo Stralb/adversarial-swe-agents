@@ -21,22 +21,21 @@ def _jobs():
     )
 
 
-def test_exact_agentic_discovery_builds_six_queries_per_language():
+def test_six_indicator_queries_cover_javascript_and_typescript():
     jobs = _jobs()
-    assert len(jobs) == 12
+    assert len(jobs) == 6
+    assert all(job.language == "javascript-typescript" for job in jobs)
 
     queries = [job.query for job in jobs]
-
     for query in queries:
         assert "is:pr is:merged linked:issue" in query
-        assert "stars:>=100" in query
         assert "merged:>=2025-11-01" in query
         assert "archived:false" in query
         assert "-author:dependabot[bot]" in query
         assert "-author:renovate[bot]" in query
-
-    assert sum("language:JavaScript" in q for q in queries) == 6
-    assert sum("language:TypeScript" in q for q in queries) == 6
+        assert "language:JavaScript" not in query
+        assert "language:TypeScript" not in query
+        assert "stars:>=100" not in query
 
 
 def test_only_approved_agentic_indicators_are_queried():

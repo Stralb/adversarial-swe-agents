@@ -1,6 +1,6 @@
 % Wits BSc Computer Science Honours 2026 - individual supervisor-review draft.
-% ACM Small class and bibliography; nonacm suppresses unassigned ACM publication metadata.
-\documentclass[acmsmall,screen,nonacm]{acmart}
+% Named ACM Small review version; no fictitious ACM DOI or publication metadata.
+\documentclass[acmsmall,screen,review,nonacm]{acmart}
 \usepackage[T1]{fontenc}
 \usepackage{microtype}
 \usepackage{tikz}
@@ -14,9 +14,6 @@
 % acmart loads hyperref. Do not load it a second time.
 \hypersetup{
   colorlinks=true,
-  linkcolor=black,
-  citecolor=black,
-  urlcolor=black,
   pdftitle={Between the Issue and the Warning: Tracing Security-Relevant Decisions in Agent-Associated Pull Requests},
   pdfauthor={Arno Strauss},
   pdfsubject={2026 Wits Computer Science Honours research manuscript}
@@ -39,7 +36,7 @@ A GitHub issue can specify a task without prescribing how to carry it out. When 
 \keywords{Empirical software engineering, coding agents, GitHub issues, static analysis, pull requests, implementation provenance}
 
 \begin{document}
-\hypersetup{hidelinks}
+% Keep screen hyperlink presentation as in the supplied ACM template.
 \maketitle
 \hypersetup{pdfauthor={Arno Strauss},pdfsubject={2026 Wits Computer Science Honours research manuscript}}
 \noindent\textit{2026 BSc Honours research paper. Supervisors: Prof.\ Michael Pradel (CISPA) and Prof.\ Hima Vadapalli (Wits).}

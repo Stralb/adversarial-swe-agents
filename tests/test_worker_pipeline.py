@@ -58,7 +58,7 @@ def test_seed_and_claim_new_dependency_worker(tmp_path):
     assert row["worker_id"] == "dep-1"
 
 
-def test_case_requires_all_downstream_jobs_before_clean(tmp_path):
+def test_incomplete_scanner_opportunity_is_not_clean(tmp_path):
     db = init_db(tmp_path)
     case_id = make_case(db, [{"filename": "requirements.txt", "patch": "+idna==3.9"}])
     seed_scanner_jobs(db, include_codeql=True)
@@ -80,7 +80,25 @@ def test_case_requires_all_downstream_jobs_before_clean(tmp_path):
     assert job is not None
     finish_job(db, job.id, "not_applicable", "no Python files changed")
     update_case_stages(db)
-    assert db.one("SELECT status FROM cases WHERE id=?", (case_id,))["status"] == "scanned_clean"
+    row = db.one("SELECT status, downstream_signal FROM cases WHERE id=?", (case_id,))
+    assert row["status"] == "scan_blocked"
+    assert row["downstream_signal"] == "not_applicable"
+
+
+def test_all_successful_scanner_jobs_mark_case_clean(tmp_path):
+    db = init_db(tmp_path)
+    case_id = make_case(db, [{"filename": "requirements.txt", "patch": "+idna==3.9"}])
+    assert seed_scanner_jobs(db, include_codeql=True) == 6
+
+    for worker_type in applicable_job_types([]):
+        job = claim_job(db, [worker_type], worker_id=worker_type)
+        assert job is not None
+        finish_job(db, job.id, "ok")
+
+    update_case_stages(db)
+    row = db.one("SELECT status, downstream_signal FROM cases WHERE id=?", (case_id,))
+    assert row["status"] == "scanned_clean"
+    assert row["downstream_signal"] == "no_introduced_finding"
 
 
 def test_rate_limit_manager_sleeps_when_below_reserve(tmp_path, monkeypatch):

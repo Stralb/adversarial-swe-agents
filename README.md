@@ -37,7 +37,15 @@ python3 -m analysis.matched_results --check
 
 ## Running the miner
 
-The miner is separate from the offline checks. Run `make install` for its Python dependencies. Collection requires GitHub credentials, a writable local database, and a deliberately selected configuration. For example, the JavaScript study configuration is `config.agentic_javascript.yml`, selected with the `CONFIG` environment variable.
+The miner is separate from the offline checks. Set up a local environment before collecting cases:
+
+```bash
+cp .env.example .env
+# Set GITHUB_TOKEN and inspect CONFIG and DB_PATH in .env
+make install
+```
+
+Collection requires GitHub credentials, a writable local database, and a deliberately selected configuration. The included JavaScript configuration reflects the historical study setup, not a safe small test run. Check its scope and limits before using it.
 
 Inspect `src/settings.py` and set `DB_PATH` to a disposable location before using `make collect` or `make scan`. These commands write to the database. External scanners must be installed separately. The recovered cluster-specific code is not a ready-to-run deployment.
 

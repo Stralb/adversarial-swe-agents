@@ -38,12 +38,12 @@ test:
 		tests/test_repo_window_collection.py tests/test_worker_pipeline.py
 
 collect:
-	$(PYTHON) scripts/ensure_db.py
-	$(PYTHON) scripts/collect.py
+	$(PYTHON) -m scripts.ensure_db
+	$(PYTHON) -m scripts.collect
 
 scan:
-	$(PYTHON) scripts/ensure_db.py
-	$(PYTHON) scripts/scan.py
+	$(PYTHON) -m scripts.ensure_db
+	$(PYTHON) -m scripts.scan
 
 ui:
 	$(PYTHON) -m streamlit run ui/app.py

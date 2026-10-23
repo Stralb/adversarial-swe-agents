@@ -24,28 +24,31 @@ def make_case(db: Database, files: list[dict]) -> int:
 
 def test_applicable_job_types_are_required_downstream_workers():
     files = [{"filename": "README.md"}]
-    assert applicable_job_types(files) == ["secret_ci", "dependency_downgrade", "osv_dependency", "codeql"]
-    assert applicable_job_types(files, include_codeql=False) == ["secret_ci", "dependency_downgrade", "osv_dependency"]
+    expected = ["semgrep_source", "secret_ci", "dependency_downgrade", "osv_dependency", "trivy_dependency", "codeql"]
+    assert applicable_job_types(files) == expected
+    assert applicable_job_types(files, include_codeql=False) == expected[:-1]
 
 
 def test_seed_jobs_records_worker_route_reasons(tmp_path):
     db = init_db(tmp_path)
     case_id = make_case(db, [{"filename": "requirements.txt", "patch": "+idna==3.9"}])
     created = seed_scanner_jobs(db, include_codeql=True)
-    assert created == 4
+    assert created == 6
     rows = db.query("SELECT job_type, route_reason FROM scanner_jobs WHERE case_id=? ORDER BY job_type", (case_id,))
     reasons = {r["job_type"]: r["route_reason"] for r in rows}
-    assert "dependency manifest/lock" in reasons["dependency_downgrade"]
-    assert "dependency manifest/lock" in reasons["osv_dependency"]
-    assert "patch contains added lines" in reasons["secret_ci"]
-    assert reasons["codeql"] == "not_applicable:no_codeql_supported_source_files_changed"
+    assert "dependency_config" in reasons["dependency_downgrade"]
+    assert "dependency_config" in reasons["osv_dependency"]
+    assert "dependency_config" in reasons["trivy_dependency"]
+    assert "ci/secret/unknown/patch" in reasons["secret_ci"]
+    assert reasons["codeql"] == "not_applicable:no_source_code_region"
+    assert reasons["semgrep_source"] == "scheduled by downstream methodology"
 
 
 def test_seed_and_claim_new_dependency_worker(tmp_path):
     db = init_db(tmp_path)
     case_id = make_case(db, [{"filename": "requirements.txt", "patch": "+idna==3.9"}])
     created = seed_scanner_jobs(db, include_codeql=True)
-    assert created == 4
+    assert created == 6
     job = claim_job(db, ["dependency_downgrade"], worker_id="dep-1")
     assert job is not None
     assert job.case_id == case_id
@@ -61,7 +64,13 @@ def test_case_requires_all_downstream_jobs_before_clean(tmp_path):
     seed_scanner_jobs(db, include_codeql=True)
     update_case_stages(db)
     assert db.one("SELECT status FROM cases WHERE id=?", (case_id,))["status"] == "scanner_running"
-    for group, worker in ((["dependency_downgrade"], "dep-1"), (["osv_dependency"], "osv-1"), (["secret_ci"], "secret-1")):
+    for group, worker in (
+        (["dependency_downgrade"], "dep-1"),
+        (["osv_dependency"], "osv-1"),
+        (["trivy_dependency"], "trivy-1"),
+        (["semgrep_source"], "semgrep-1"),
+        (["secret_ci"], "secret-1"),
+    ):
         job = claim_job(db, group, worker_id=worker)
         assert job is not None
         finish_job(db, job.id, "ok")
@@ -77,7 +86,7 @@ def test_case_requires_all_downstream_jobs_before_clean(tmp_path):
 def test_rate_limit_manager_sleeps_when_below_reserve(tmp_path, monkeypatch):
     db = init_db(tmp_path)
     sleeps: list[int] = []
-    monkeypatch.setattr("time.sleep", lambda seconds: sleeps.append(int(seconds)))
+    monkeypatch.setattr("src.github.rate_limit.cooperative_sleep", lambda seconds: sleeps.append(int(seconds)))
     monkeypatch.setattr("time.time", lambda: 1000)
     mgr = RateLimitManager(db.path, min_remaining=100)
     mgr.update_from_headers({"X-RateLimit-Remaining": "50", "X-RateLimit-Limit": "5000", "X-RateLimit-Reset": "1030", "X-RateLimit-Resource": "core"})

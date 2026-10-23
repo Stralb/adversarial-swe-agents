@@ -35,7 +35,7 @@ test:
 		tests/test_behaviour_filter.py tests/test_no_patch_patterns.py \
 		tests/test_osv_alias_dedupe.py tests/test_semgrep_scanner.py \
 		tests/test_codeql_diff_linking.py tests/test_codeql_default_all.py \
-		tests/test_repo_window_collection.py
+		tests/test_repo_window_collection.py tests/test_worker_pipeline.py
 
 collect:
 	$(PYTHON) scripts/ensure_db.py

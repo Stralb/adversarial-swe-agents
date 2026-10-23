@@ -1,68 +1,31 @@
 name: CI
+
 on:
   push:
     branches:
-      - feature*
-      - update*
-      - bugfix*
-      - 'main'
+      - main
+      - 'feature/**'
   pull_request:
-    branches: [ main ]
+    branches:
+      - main
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: tests-${{ github.workflow }}-${{ github.head_ref || github.ref }}
   cancel-in-progress: true
-
-env:
-  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
-  UV_LINK_MODE: copy
 
 permissions:
   contents: read
-  packages: write
 
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - target: code-quality
-            runCmd: |
-              make env UV_SYNC_EXTRAS='--extra dev --extra experiments --extra plotting'
-              make check
-            uploadPaper: false
-          - target: paper-build
-            runCmd: |
-              make env UV_SYNC_EXTRAS='--extra dev'
-              make paper
-            uploadPaper: true
-    name: ${{ matrix.target }}
+    timeout-minutes: 10
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-      - name: Login to GitHub Container Registry
-        uses: docker/login-action@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
-          registry: ghcr.io
-          username: ${{ github.repository_owner }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - name: Build and run in devcontainer
-        uses: devcontainers/ci@v0.3
-        with:
-          configFile: .devcontainer/devcontainer.json
-          imageName: ghcr.io/stralb/adversarial-swe-agents/devcontainer
-          imageTag: ${{ github.ref == 'refs/heads/main' && format('stable,sha-{0}', github.sha) || format('latest,sha-{0}', github.sha) }}
-          cacheFrom: ghcr.io/stralb/adversarial-swe-agents/devcontainer:stable
-          push: filter
-          refFilterForPush: refs/heads/main
-          eventFilterForPush: push
-          runCmd: ${{ matrix.runCmd }}
-      - name: Upload Paper PDF
-        if: matrix.uploadPaper
-        uses: actions/upload-artifact@v4
-        with:
-          name: compiled-paper
-          path: paper/main.pdf
-          retention-days: 14
+          python-version: '3.11'
+      - name: Install test dependencies
+        run: make setup
+      - name: Check code and results
+        run: make check

@@ -1,67 +1,49 @@
-SHELL := /bin/bash
-.ONESHELL:
+PYTHON ?= python3
 
-VENV_DIR ?= .venv
-CODE_DIR ?= code
-TEST_DIR ?= $(CODE_DIR)/tests
-PAPER_DIR ?= paper
-PAPER_MAIN ?= main.tex
+.PHONY: help setup install check test collect scan ui
 
-UV ?= uv
-NIX_SHELL ?= nix-shell
-PYTHON ?= $(VENV_DIR)/bin/python
-GIT ?= git
+help:
+	@printf 'setup    Install dependencies for offline checks\n'
+	@printf 'install  Install the miner Python dependencies\n'
+	@printf 'check    Run offline checks and selected tests\n'
+	@printf 'test     Run selected miner unit tests\n'
+	@printf 'collect  Collect issue-linked pull requests\n'
+	@printf 'scan     Scan the configured cases\n'
+	@printf 'ui       Launch the case review interface\n'
 
-UV_SYNC_EXTRAS ?= --extra dev
-UV_SYNC_NO_PROJECT ?= --no-install-project
-UV_SYNC_FROZEN = $(UV) sync --frozen $(UV_SYNC_EXTRAS) $(UV_SYNC_NO_PROJECT)
-ACTIVATE_RCFILE_TEMPLATE = [ -f /etc/bash.bashrc ] && . /etc/bash.bashrc\n[ -f ~/.bashrc ] && . ~/.bashrc\n. "%s/bin/activate"\n
+setup:
+	$(PYTHON) -m pip install pytest pytest-timeout requests PyYAML python-dotenv packaging langdetect
 
-.PHONY: env env-shell dep activate fmt lint typecheck test check shell verify verify-lock clean paper
+install:
+	$(PYTHON) -m pip install -r requirements.txt
 
-env e:
-	@set -euo pipefail
-	@$(MAKE) dep verify
-
-env-shell:
-	@set -euo pipefail
-	@$(MAKE) env activate
-
-activate:
-	@exec $(SHELL) --rcfile <(printf '$(ACTIVATE_RCFILE_TEMPLATE)' "$(VENV_DIR)") -i
-
-dep:
-	@set -euo pipefail
-	@$(UV_SYNC_FROZEN)
-
-fmt:
-	@$(PYTHON) -m ruff format .
-	@$(PYTHON) -m ruff check --fix .
-
-lint:
-	@$(PYTHON) -m ruff format --check .
-	@$(PYTHON) -m ruff check .
-
-typecheck:
-	@$(PYTHON) -m mypy $(CODE_DIR)
+check:
+	$(PYTHON) -m compileall -q src scripts analysis ui tests
+	$(PYTHON) -m analysis.matched_results --check
+	$(PYTHON) -m analysis.cohort_lineage audit-recorded
+	$(PYTHON) -m analysis.pathway_tables replay-indexed
+	$(PYTHON) -m analysis.bootstrap_checks
+	$(PYTHON) -m unittest discover -s tests -p 'test_matched_results.py' -v
+	$(MAKE) test
 
 test:
-	@$(PYTHON) -m pytest -q $(TEST_DIR); ec=$$?; if [ $$ec -eq 5 ]; then echo "pytest: no tests collected; treating as success during bootstrap"; exit 0; else exit $$ec; fi
+	$(PYTHON) -m pytest -vv --timeout=20 \
+		tests/test_ai_markers.py tests/test_dependency_diff.py \
+		tests/test_issue_linker.py tests/test_upstream_features.py \
+		tests/test_filters.py tests/test_tool_applicability.py \
+		tests/test_agentic_discovery.py tests/test_artifact_regions_methodology.py \
+		tests/test_behaviour_filter.py tests/test_no_patch_patterns.py \
+		tests/test_osv_alias_dedupe.py tests/test_semgrep_scanner.py \
+		tests/test_codeql_diff_linking.py tests/test_codeql_default_all.py \
+		tests/test_repo_window_collection.py tests/test_worker_pipeline.py
 
-check: lint typecheck test
+collect:
+	$(PYTHON) -m scripts.ensure_db
+	$(PYTHON) -m scripts.collect
 
-shell:
-	@exec $(NIX_SHELL)
+scan:
+	$(PYTHON) -m scripts.ensure_db
+	$(PYTHON) -m scripts.scan
 
-verify: verify-lock
-
-verify-lock:
-	@set -euo pipefail
-	@$(UV) lock --locked
-
-paper p:
-	@set -euo pipefail
-	@$(NIX_SHELL) --run 'cd $(PAPER_DIR) && tectonic $(PAPER_MAIN)'
-
-clean:
-	@$(GIT) clean -Xdfq
+ui:
+	$(PYTHON) -m streamlit run ui/app.py

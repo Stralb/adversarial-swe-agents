@@ -13,7 +13,7 @@ Code and analysis for an observational study of GitHub issues and pull requests 
 | `analysis/` | Cohort checks, paired comparisons, and source-data verification |
 | `data/` | Aggregate results and recorded cohort metadata |
 | `ui/` | Case inspection interface |
-| `paper/` | Current ACM Small manuscript and bibliography |
+| `paper/` | Current ACM Small manuscript source and compiled PDF |
 | `tests/` | Miner and analysis tests |
 | `literature/` | Earlier reading notes and literature review, not the current manuscript |
 
@@ -38,16 +38,16 @@ python3 -m analysis.matched_results --check
 
 ## Manuscript
 
-The research manuscript is in [`paper/main.tex`](paper/main.tex). It contains the complete text and methodology figure in one LaTeX source file. Bibliography entries are maintained in [`paper/references.bib`](paper/references.bib).
+The current research draft is in [`paper/main.tex`](paper/main.tex), with a [compiled PDF](paper/main.pdf) committed alongside it. The LaTeX file contains the complete text, methodology figure, and bibliography.
 
-Use `paper/main.tex` as the main document in Overleaf. For a local build with the ACM class, BibTeX and LaTeX installed:
+To rebuild the PDF locally with the ACM class and `latexmk` installed:
 
 ```bash
 cd paper
 latexmk -pdf main.tex
 ```
 
-The compiled PDF and template package files are not committed.
+In Overleaf, set `paper/main.tex` as the main document. Generated LaTeX intermediate files are not tracked.
 
 ## Running the miner
 

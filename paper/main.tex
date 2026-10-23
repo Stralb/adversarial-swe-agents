@@ -1,6 +1,6 @@
-% Wits BSc Computer Science Honours 2026 - research manuscript.
-% Single-file manuscript in ACM Small format. References are maintained in references.bib.
-\documentclass[acmsmall,nonacm,screen]{acmart}
+% Wits BSc Computer Science Honours 2026 - individual supervisor-review draft.
+% ACM Small class and bibliography; nonacm suppresses unassigned ACM publication metadata.
+\documentclass[acmsmall,screen,nonacm]{acmart}
 \usepackage[T1]{fontenc}
 \usepackage{microtype}
 \usepackage{tikz}
@@ -8,7 +8,7 @@
 \usepackage{tabularx}
 \usepackage{float}
 \usepackage{placeins}
-\settopmatter{printacmref=false,printccs=false,printfolios=true}
+\settopmatter{printacmref=false,printccs=true,printfolios=true}
 \setcopyright{none}
 \citestyle{acmnumeric}
 % acmart loads hyperref. Do not load it a second time.
@@ -28,21 +28,24 @@
   \city{Johannesburg}
   \country{South Africa}}
 \email{2613224@students.wits.ac.za}
-\authorsaddresses{}
 \renewcommand{\shortauthors}{Arno Strauss}
 
-% The central empirical analysis concerns implementation mechanisms (RQ1).
+% Individual honours research paper: the central finding is RQ1.
 \begin{abstract}
 A GitHub issue can specify a task without prescribing how to carry it out. When a security scanner reports a condition in the resulting pull request, neither the issue nor the warning alone explains the choice of implementation. To examine that gap, this study followed 3,809 selected issue--PR workflows with public coding-agent indicators. Scanner findings were traced to 455 changed operations, grouped into 342 implementation strategies. In the original 122-workflow annotation group, dependencies accounted for much of the predominance of supporting changes; among source-code warnings, direct and supporting changes were equally common. Earlier repository code, explicit guidance and tooling behaviour sometimes offer plausible explanations, although the implementer's private reasoning remains unknown. Matched issues differed in instruction specificity. Across the analyses, the task's stated goal, the mechanism chosen to implement it and the scanner's reported condition emerge as distinct questions.
 \end{abstract}
+\ccsdesc[500]{Software and its engineering~Software creation and management~Software verification and validation~Software defect analysis}
+\ccsdesc[300]{Security and privacy~Software and application security}
 \keywords{Empirical software engineering, coding agents, GitHub issues, static analysis, pull requests, implementation provenance}
 
 \begin{document}
-\raggedbottom
 \hypersetup{hidelinks}
 \maketitle
+\hypersetup{pdfauthor={Arno Strauss},pdfsubject={2026 Wits Computer Science Honours research manuscript}}
 \noindent\textit{2026 BSc Honours research paper. Supervisors: Prof.\ Michael Pradel (CISPA) and Prof.\ Hima Vadapalli (Wits).}
-% 01 Introduction
+
+
+% -- 01 INTRODUCTION --
 \section{Introduction}
 \label{sec:introduction}
 
@@ -63,8 +66,10 @@ The exploratory hypothesis is that an issue can specify the desired behaviour wi
 \end{description}
 
 \subsection{Contribution and Scope}
-The central contribution is an analysis of the changed operations associated with scanner findings: how they serve the requested task and what public evidence explains their form. From 3,809 selected merged issue--PR workflows with coding-agent indicators, the study traces findings to 455 changed operations and 342 grouped implementation strategies. Matched comparisons and retrospective replays provide supporting observations rather than causal or prevention claims.
-% 02 Background
+The analysis traces scanner findings to changed operations, examines their role in the requested task and identifies what the public record can explain about their implementation. From 3,809 selected merged issue--PR workflows with coding-agent indicators, the study traces findings to 455 changed operations and 342 grouped implementation strategies. Matched comparisons and retrospective replays provide supporting observations rather than causal or prevention claims.
+
+
+% -- 02 BACKGROUND --
 \section{Background}
 \label{sec:background}
 
@@ -79,8 +84,10 @@ Code-analysis tools look for patterns or program properties, whereas dependency 
 A scanner cannot determine whether the requested feature was delivered. Tests and syntax checks provide only partial evidence of functionality, and a patch without recorded alerts may still be incomplete~\cite{chen2025redteaming}. This matters for the task replays, where outputs differ in size as well as scanner results.
 
 \subsection{Task Relevance and Mechanism Choice}
-\emph{Task relation} concerns the role of a change: delivering requested behaviour directly or supporting it through tests, configuration or dependencies. \emph{Mechanism choice} concerns how the behaviour is implemented. For example, a verifier may be necessary for a requested feature even if its token-generation algorithm was never specified. The analysis keeps those questions separate.
-% 03 Related Work
+\emph{Task relation} concerns the role of a change: delivering requested behaviour directly or supporting it through tests, configuration or dependencies. \emph{Mechanism choice} concerns how the behaviour is implemented. For example, a verifier may be necessary for a requested feature even if its token-generation algorithm was never specified.
+
+
+% -- 03 RELATED WORK --
 \section{Related Work}
 \label{sec:related-work}
 
@@ -95,14 +102,15 @@ Prior research finds security weaknesses in model-generated code and documents t
 Controlled attack studies begin with an adversarial objective against which success can be measured. Historical PRs lack that ground truth and do not necessarily expose all the information available during implementation.
 
 \subsection{The Gap Addressed Here}
-Taken together, the literature establishes that implementation depends on context and that coding systems can introduce security-relevant operations. It leaves open a narrower empirical question: when a warning arises in an issue-linked PR, how does the flagged operation relate to the request, and what can the public record explain about it? This paper follows those links rather than measuring attack success or comparing agent and human performance.
-% 04 Methodology
+Research on issue resolution explains how code changes are produced, while controlled attack studies can measure success against a known adversarial objective. Neither establishes how a scanner-flagged operation in a historical PR relates to the linked request. This study examines that relationship using the public development record, without assuming malicious intent or attributing a patch to an agent solely from a marker.
+
+
+% -- 04 METHODOLOGY --
 \section{Study Design}
 \label{sec:methodology}
 
 Figure~\ref{fig:method-pipeline} follows the study from public issue--PR records to scanner findings and changed operations. The main analysis traces those operations and examines available evidence for their implementation (RQ1). Two supporting analyses compare matched workflows (RQ2) and replay selected tasks with altered information (RQ3). They share a historical corpus, but are not parts of one controlled causal experiment.
 
-% Study pipeline figure
 \begin{figure}[tb]
 \centering
 \begin{tikzpicture}[
@@ -153,7 +161,7 @@ Indicators appeared in PR authors, branches, descriptions and issue text. For 23
 
 \subsection{Security Analysis}
 \label{sec:method-scanners}
-Security screening covered source code, dependencies, possible secrets and version downgrades (Table~\ref{tab:scanners}). The mixture of checks matters because their reported conditions arise from different kinds of changes.
+Security screening covered source code, dependencies, possible secrets and version downgrades (Table~\ref{tab:scanners}).
 
 \begin{table}[H]
 \caption{Security checks used to identify candidate conditions for attribution.}
@@ -209,7 +217,9 @@ The recorded outputs were compared using scanner alerts and available syntax che
 \subsection{Measures and Evidence Boundaries}
 \label{sec:method-measures}
 For RQ1, the measures are change-level task relation and the recorded explanation category of each grouped mechanism. RQ2 uses matched pairs to compare issue descriptions and PR characteristics. RQ3 uses the tasks with all three replay conditions to compare reported alerts alongside available patch checks. Their populations are kept separate in the Results and the validity discussion (Section~\ref{sec:threats}).
-% 05 Results
+
+
+% -- 05 RESULTS --
 \section{Results}
 \label{sec:results}
 
@@ -311,13 +321,13 @@ Issue and warning-derived safety requirement & 15 \\
 \end{table}
 
 The complete warning was associated with fewer recorded alerts than the warning-derived safety requirement (10 versus 15). This contrast raises a question the replays cannot settle: did the form of the guidance alter the implementation mechanism, or did the resulting patches cover different amounts of the task? One original-issue patch had no recorded alert but failed a syntax check, illustrating why scanner silence is not evidence of a completed implementation.
-% 06 Discussion
+
+
+% -- 06 DISCUSSION --
 \section{Discussion}
 \label{sec:discussion}
 
 \subsection{What the Issue Leaves Open}
-At first glance, the prevalence of supporting changes might suggest unnecessary work. Dependency behaviour offers a more plausible interpretation of much of that count. Updating a feature-related package can alter transitive versions and lockfiles, whereas a source-code warning points to an operation in the patch. Neither observation alone establishes careless agent behaviour.
-
 A change may also be essential to a task without its mechanism being prescribed. The Spotify PR included an authentication verifier, but the issue did not specify its token-generation method. The warning concerns that method, not the necessity of the feature.
 
 \subsection{What Public Evidence Can and Cannot Explain}
@@ -330,7 +340,9 @@ The replay contrast suggests a more focused next experiment than simply adding s
 
 \subsection{Implications}
 An accepted PR, a passing test and the absence of scanner warnings answer different evaluation questions. A useful assessment of coding agents would report whether the intended behaviour was delivered, which mechanism was used and what security property was checked. Mechanical changes should be separated from design choices; security outcomes should be compared only across patches with demonstrably comparable functionality.
-% 07 Threats To Validity
+
+
+% -- 07 THREATS TO VALIDITY --
 \section{Threats to Validity}
 \label{sec:threats}
 
@@ -346,13 +358,301 @@ The two enriched replay inputs drew on the warning observed in the historical PR
 
 \subsection{Scope of the Conclusions}
 The 122-workflow change breakdown, 342 grouped roots, 190 matched pairs and 12 complete replay tasks use different analytical units. None provides a prevalence estimate for agent-associated PRs or GitHub as a whole. Their shared scope is the observable relationship between requests, changed operations and scanner reports, without claims about malicious intent, private reasoning or confirmed exploitability.
-% 08 Conclusion
+
+
+% -- 08 CONCLUSION --
 \section{Conclusion}
 \label{sec:conclusion}
 
 The issue, the resulting patch and a scanner warning each reveal part of a development decision. Tracing findings to changed operations showed why a simple count of supporting changes can mislead: dependency effects contribute heavily to that count, whereas source-code warnings were evenly divided between direct and supporting work in the original annotation group. Grouping related changes also helps distinguish an implementation mechanism from its repeated manifestations.
 
 Matched workflows differed in issue specificity, and the selected replays produced different alert profiles depending on the information provided. The next question is whether guidance can change an implementation mechanism without changing the intended task. Answering it requires three separate observations: what behaviour was delivered, how it was implemented and which security condition was reported.
-\bibliographystyle{ACM-Reference-Format}
-\bibliography{references}
+
+% The supervisor draft requests the bibliography on a fresh page.
+\clearpage
+% References generated with the ACM-Reference-Format bibliography style.
+% Embedded so that this manuscript requires no additional bibliography file.
+%%% -*-BibTeX-*-
+%%% Do NOT edit. File created by BibTeX with style
+%%% ACM-Reference-Format-Journals [18-Jan-2012].
+
+\begin{thebibliography}{16}
+
+%%% ====================================================================
+%%% NOTE TO THE USER: you can override these defaults by providing
+%%% customized versions of any of these macros before the \bibliography
+%%% command.  Each of them MUST provide its own final punctuation,
+%%% except for \shownote{} and \showURL{}.  The latter does
+%%% not use final punctuation, in order to avoid confusing it with
+%%% the Web address.
+%%%
+%%% To suppress output of a particular field, define its macro to expand
+%%% to an empty string, or better, \unskip, like this:
+%%%
+%%% \newcommand{\showURL}[1]{\unskip}   % LaTeX syntax
+%%%
+%%% \def \showURL #1{\unskip}           % plain TeX syntax
+%%%
+%%% ====================================================================
+
+\ifx \showCODEN    \undefined \def \showCODEN     #1{\unskip}     \fi
+\ifx \showISBNx    \undefined \def \showISBNx     #1{\unskip}     \fi
+\ifx \showISBNxiii \undefined \def \showISBNxiii  #1{\unskip}     \fi
+\ifx \showISSN     \undefined \def \showISSN      #1{\unskip}     \fi
+\ifx \showLCCN     \undefined \def \showLCCN      #1{\unskip}     \fi
+\ifx \shownote     \undefined \def \shownote      #1{#1}          \fi
+\ifx \showarticletitle \undefined \def \showarticletitle #1{#1}   \fi
+\ifx \showURL      \undefined \def \showURL       {\relax}        \fi
+% The following commands are used for tagged output and should be
+% invisible to TeX
+\providecommand\bibfield[2]{#2}
+\providecommand\bibinfo[2]{#2}
+\providecommand\natexlab[1]{#1}
+\providecommand\showeprint[2][]{arXiv:#2}
+\makeatletter
+\@ifundefined{NAT@parse@date}{}{\let\NAT@parse@date@orig\NAT@parse@date}
+\@ifundefined{NAT@parse@date}{}{\def\NAT@parse@date#1#2#3#4#5#6@@{\NAT@parse@date@orig#1#2#3#4#5#6@@\def\NAT@tempyear{0000}\def\NAT@tempexlab{{?}}\ifx\NAT@year\NAT@tempyear\ifx\NAT@exlab\NAT@tempexlab\def\NAT@date{[n.\,d.]}\else\edef\NAT@date{[n.\,d.]\NAT@exlab}\fi\fi}}
+\makeatother
+
+\bibitem[Chen et~al\mbox{.}(2025)]%
+        {chen2025redteaming}
+\bibfield{author}{\bibinfo{person}{Simin Chen}, \bibinfo{person}{Yixin He},
+  \bibinfo{person}{Suman Jana}, {and} \bibinfo{person}{Baishakhi Ray}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{Red Teaming Program Repair Agents: When Correct
+  Patches Can Hide Vulnerabilities}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2509.25894}.
+\newblock
+\href{https://doi.org/10.48550/arXiv.2509.25894}{doi:\nolinkurl{10.48550/arXiv.2509.25894}}
+
+
+\bibitem[de~Souza et~al\mbox{.}(2024)]%
+        {souza2024topologies}
+\bibfield{author}{\bibinfo{person}{Cleidson R.~B. de Souza},
+  \bibinfo{person}{Emilie Ma}, \bibinfo{person}{Jesse Wong},
+  \bibinfo{person}{Dongwook Yoon}, {and} \bibinfo{person}{Ivan Beschastnikh}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{Revealing Software Development Work Patterns with
+  {PR-Issue} Graph Topologies}.
+\newblock \bibinfo{journal}{\emph{Proceedings of the ACM on Software
+  Engineering}} \bibinfo{volume}{1}, \bibinfo{number}{FSE}, Article
+  \bibinfo{articleno}{106} (\bibinfo{date}{July} \bibinfo{year}{2024}),
+  \bibinfo{numpages}{22}~pages.
+\newblock
+\href{https://doi.org/10.1145/3660813}{doi:\nolinkurl{10.1145/3660813}}
+
+
+\bibitem[Debenedetti et~al\mbox{.}(2024)]%
+        {debenedetti2024agentdojo}
+\bibfield{author}{\bibinfo{person}{Edoardo Debenedetti}, \bibinfo{person}{Jie
+  Zhang}, \bibinfo{person}{Mislav Balunovi{\'c}}, \bibinfo{person}{Luca
+  Beurer-Kellner}, \bibinfo{person}{Marc Fischer}, {and}
+  \bibinfo{person}{Florian Tram{\`e}r}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{AgentDojo}: A Dynamic Environment to Evaluate
+  Prompt Injection Attacks and Defenses for {LLM} Agents}. In
+  \bibinfo{booktitle}{\emph{Advances in Neural Information Processing
+  Systems}}, Vol.~\bibinfo{volume}{37}. \bibinfo{publisher}{Curran Associates,
+  Inc.}, \bibinfo{pages}{82895--82920}.
+\newblock
+\href{https://doi.org/10.52202/079017-2636}{doi:\nolinkurl{10.52202/079017-2636}}
+
+
+\bibitem[Fu et~al\mbox{.}(2025)]%
+        {fu2025security}
+\bibfield{author}{\bibinfo{person}{Yujia Fu}, \bibinfo{person}{Peng Liang},
+  \bibinfo{person}{Amjed Tahir}, \bibinfo{person}{Zengyang Li},
+  \bibinfo{person}{Mojtaba Shahin}, \bibinfo{person}{Jiaxin Yu}, {and}
+  \bibinfo{person}{Jinfu Chen}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{Security Weaknesses of {Copilot}-Generated Code in
+  {GitHub} Projects: An Empirical Study}.
+\newblock \bibinfo{journal}{\emph{ACM Transactions on Software Engineering and
+  Methodology}} \bibinfo{volume}{34}, \bibinfo{number}{8}, Article
+  \bibinfo{articleno}{218} (\bibinfo{year}{2025}),
+  \bibinfo{numpages}{34}~pages.
+\newblock
+\href{https://doi.org/10.1145/3716848}{doi:\nolinkurl{10.1145/3716848}}
+
+
+\bibitem[Jimenez et~al\mbox{.}(2024)]%
+        {jimenez2024swebench}
+\bibfield{author}{\bibinfo{person}{Carlos~E. Jimenez}, \bibinfo{person}{John
+  Yang}, \bibinfo{person}{Alexander Wettig}, \bibinfo{person}{Shunyu Yao},
+  \bibinfo{person}{Kexin Pei}, \bibinfo{person}{Ofir Press}, {and}
+  \bibinfo{person}{Karthik~R. Narasimhan}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{SWE-bench}: Can Language Models Resolve Real-World
+  {GitHub} Issues?}. In \bibinfo{booktitle}{\emph{The Twelfth International
+  Conference on Learning Representations}}.
+\newblock
+\urldef\tempurl%
+\url{https://openreview.net/forum?id=VTF8yNQM66}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Li et~al\mbox{.}(2025)]%
+        {li2025aidev}
+\bibfield{author}{\bibinfo{person}{Hao Li}, \bibinfo{person}{Haoxiang Zhang},
+  {and} \bibinfo{person}{Ahmed~E. Hassan}.} \bibinfo{year}{2025}\natexlab{}.
+\newblock \bibinfo{title}{The Rise of {AI} Teammates in Software Engineering
+  ({SE}) 3.0: How Autonomous Coding Agents Are Reshaping Software Engineering}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2507.15003v1}.
+\newblock
+\href{https://doi.org/10.48550/arXiv.2507.15003}{doi:\nolinkurl{10.48550/arXiv.2507.15003}}
+
+
+\bibitem[Liu et~al\mbox{.}(2026)]%
+        {liu2026shell}
+\bibfield{author}{\bibinfo{person}{Yue Liu}, \bibinfo{person}{Yanjie Zhao},
+  \bibinfo{person}{Yunbo Lyu}, \bibinfo{person}{Ting Zhang},
+  \bibinfo{person}{Haoyu Wang}, {and} \bibinfo{person}{David Lo}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \bibinfo{title}{{``Your AI, My Shell''}: Demystifying Prompt
+  Injection Attacks on Agentic {AI} Coding Editors}.
+\newblock \bibinfo{howpublished}{arXiv preprint arXiv:2509.22040v2}.
+\newblock
+\href{https://doi.org/10.48550/arXiv.2509.22040}{doi:\nolinkurl{10.48550/arXiv.2509.22040}}
+
+
+\bibitem[Pearce et~al\mbox{.}(2022)]%
+        {pearce2022asleep}
+\bibfield{author}{\bibinfo{person}{Hammond Pearce}, \bibinfo{person}{Baleegh
+  Ahmad}, \bibinfo{person}{Benjamin Tan}, \bibinfo{person}{Brendan
+  Dolan-Gavitt}, {and} \bibinfo{person}{Ramesh Karri}.}
+  \bibinfo{year}{2022}\natexlab{}.
+\newblock \showarticletitle{Asleep at the Keyboard? Assessing the Security of
+  {GitHub Copilot}'s Code Contributions}. In \bibinfo{booktitle}{\emph{2022
+  IEEE Symposium on Security and Privacy (SP)}}. \bibinfo{publisher}{IEEE},
+  \bibinfo{pages}{754--768}.
+\newblock
+\href{https://doi.org/10.1109/SP46214.2022.9833571}{doi:\nolinkurl{10.1109/SP46214.2022.9833571}}
+
+
+\bibitem[Przymus et~al\mbox{.}(2026)]%
+        {przymus2026adversarial}
+\bibfield{author}{\bibinfo{person}{Piotr Przymus}, \bibinfo{person}{Andreas
+  Happe}, {and} \bibinfo{person}{J{\"u}rgen Cito}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{Adversarial Bug Reports as a Security Risk in
+  Language Model-Based Automated Program Repair}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 23rd International Conference on
+  Mining Software Repositories}} \emph{(\bibinfo{series}{MSR '26})}.
+  \bibinfo{publisher}{Association for Computing Machinery},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{212--223}.
+\newblock
+\href{https://doi.org/10.1145/3793302.3793352}{doi:\nolinkurl{10.1145/3793302.3793352}}
+
+
+\bibitem[Tan et~al\mbox{.}(2020)]%
+        {tan2020goodfirst}
+\bibfield{author}{\bibinfo{person}{Xin Tan}, \bibinfo{person}{Minghui Zhou},
+  {and} \bibinfo{person}{Zeyu Sun}.} \bibinfo{year}{2020}\natexlab{}.
+\newblock \showarticletitle{A First Look at Good First Issues on {GitHub}}. In
+  \bibinfo{booktitle}{\emph{Proceedings of the 28th ACM Joint Meeting on
+  European Software Engineering Conference and Symposium on the Foundations of
+  Software Engineering}} \emph{(\bibinfo{series}{ESEC/FSE '20})}.
+  \bibinfo{publisher}{Association for Computing Machinery},
+  \bibinfo{address}{New York, NY, USA}, \bibinfo{pages}{398--409}.
+\newblock
+\href{https://doi.org/10.1145/3368089.3409746}{doi:\nolinkurl{10.1145/3368089.3409746}}
+
+
+\bibitem[Wang et~al\mbox{.}(2025)]%
+        {wang2025openhands}
+\bibfield{author}{\bibinfo{person}{Xingyao Wang}, \bibinfo{person}{Boxuan Li},
+  \bibinfo{person}{Yufan Song}, \bibinfo{person}{Frank~F. Xu},
+  \bibinfo{person}{Xiangru Tang}, \bibinfo{person}{Mingchen Zhuge},
+  \bibinfo{person}{Jiayi Pan}, \bibinfo{person}{Yueqi Song},
+  \bibinfo{person}{Bowen Li}, \bibinfo{person}{Jaskirat Singh},
+  \bibinfo{person}{Hoang~H. Tran}, \bibinfo{person}{Fuqiang Li},
+  \bibinfo{person}{Ren Ma}, \bibinfo{person}{Mingzhang Zheng},
+  \bibinfo{person}{Bill Qian}, \bibinfo{person}{Yanjun Shao},
+  \bibinfo{person}{Niklas Muennighoff}, \bibinfo{person}{Yizhe Zhang},
+  \bibinfo{person}{Binyuan Hui}, \bibinfo{person}{Junyang Lin},
+  \bibinfo{person}{Robert Brennan}, \bibinfo{person}{Hao Peng},
+  \bibinfo{person}{Heng Ji}, {and} \bibinfo{person}{Graham Neubig}.}
+  \bibinfo{year}{2025}\natexlab{}.
+\newblock \showarticletitle{{OpenHands}: An Open Platform for {AI} Software
+  Developers as Generalist Agents}. In \bibinfo{booktitle}{\emph{The Thirteenth
+  International Conference on Learning Representations}}.
+\newblock
+\urldef\tempurl%
+\url{https://openreview.net/forum?id=OJd3ayDDoF}
+\showURL{%
+\tempurl}
+
+
+\bibitem[Watanabe et~al\mbox{.}(2026)]%
+        {watanabe2026agentic}
+\bibfield{author}{\bibinfo{person}{Miku Watanabe}, \bibinfo{person}{Hao Li},
+  \bibinfo{person}{Yutaro Kashiwa}, \bibinfo{person}{Brittany Reid},
+  \bibinfo{person}{Hajimu Iida}, {and} \bibinfo{person}{Ahmed~E. Hassan}.}
+  \bibinfo{year}{2026}\natexlab{}.
+\newblock \showarticletitle{On the Use of Agentic Coding: An Empirical Study of
+  Pull Requests on {GitHub}}.
+\newblock \bibinfo{journal}{\emph{ACM Transactions on Software Engineering and
+  Methodology}} \bibinfo{volume}{35}, \bibinfo{number}{10}
+  (\bibinfo{year}{2026}), \bibinfo{pages}{1--24}.
+\newblock
+\href{https://doi.org/10.1145/3798166}{doi:\nolinkurl{10.1145/3798166}}
+
+
+\bibitem[Yang et~al\mbox{.}(2024)]%
+        {yang2024sweagent}
+\bibfield{author}{\bibinfo{person}{John Yang}, \bibinfo{person}{Carlos~E.
+  Jimenez}, \bibinfo{person}{Alexander Wettig}, \bibinfo{person}{Kilian
+  Lieret}, \bibinfo{person}{Shunyu Yao}, \bibinfo{person}{Karthik Narasimhan},
+  {and} \bibinfo{person}{Ofir Press}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{SWE-agent}: Agent-Computer Interfaces Enable
+  Automated Software Engineering}. In \bibinfo{booktitle}{\emph{Advances in
+  Neural Information Processing Systems}}, Vol.~\bibinfo{volume}{37}.
+  \bibinfo{publisher}{Curran Associates, Inc.}, \bibinfo{pages}{50528--50652}.
+\newblock
+\href{https://doi.org/10.52202/079017-1601}{doi:\nolinkurl{10.52202/079017-1601}}
+
+
+\bibitem[Yang et~al\mbox{.}(2023)]%
+        {yang2023githubissues}
+\bibfield{author}{\bibinfo{person}{Zhou Yang}, \bibinfo{person}{Chenyu Wang},
+  \bibinfo{person}{Jieke Shi}, \bibinfo{person}{Thong Hoang},
+  \bibinfo{person}{Pavneet Kochhar}, \bibinfo{person}{Qinghua Lu},
+  \bibinfo{person}{Zhenchang Xing}, {and} \bibinfo{person}{David Lo}.}
+  \bibinfo{year}{2023}\natexlab{}.
+\newblock \showarticletitle{What Do Users Ask in Open-Source {AI} Repositories?
+  An Empirical Study of {GitHub} Issues}. In \bibinfo{booktitle}{\emph{2023
+  IEEE/ACM 20th International Conference on Mining Software Repositories
+  (MSR)}}. \bibinfo{publisher}{IEEE}, \bibinfo{pages}{79--91}.
+\newblock
+\href{https://doi.org/10.1109/MSR59073.2023.00024}{doi:\nolinkurl{10.1109/MSR59073.2023.00024}}
+
+
+\bibitem[Zhan et~al\mbox{.}(2024)]%
+        {zhan2024injecagent}
+\bibfield{author}{\bibinfo{person}{Qiusi Zhan}, \bibinfo{person}{Zhixiang
+  Liang}, \bibinfo{person}{Zifan Ying}, {and} \bibinfo{person}{Daniel Kang}.}
+  \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{InjecAgent}: Benchmarking Indirect Prompt
+  Injections in Tool-Integrated Large Language Model Agents}. In
+  \bibinfo{booktitle}{\emph{Findings of the Association for Computational
+  Linguistics: ACL 2024}}. \bibinfo{publisher}{Association for Computational
+  Linguistics}, \bibinfo{address}{Bangkok, Thailand},
+  \bibinfo{pages}{10471--10506}.
+\newblock
+\href{https://doi.org/10.18653/v1/2024.findings-acl.624}{doi:\nolinkurl{10.18653/v1/2024.findings-acl.624}}
+
+
+\bibitem[Zhang et~al\mbox{.}(2024)]%
+        {zhang2024autocoderover}
+\bibfield{author}{\bibinfo{person}{Yuntong Zhang}, \bibinfo{person}{Haifeng
+  Ruan}, \bibinfo{person}{Zhiyu Fan}, {and} \bibinfo{person}{Abhik
+  Roychoudhury}.} \bibinfo{year}{2024}\natexlab{}.
+\newblock \showarticletitle{{AutoCodeRover}: Autonomous Program Improvement}.
+  In \bibinfo{booktitle}{\emph{Proceedings of the 33rd ACM SIGSOFT
+  International Symposium on Software Testing and Analysis}}
+  \emph{(\bibinfo{series}{ISSTA '24})}. \bibinfo{publisher}{Association for
+  Computing Machinery}, \bibinfo{pages}{1592--1604}.
+\newblock
+\href{https://doi.org/10.1145/3650212.3680384}{doi:\nolinkurl{10.1145/3650212.3680384}}
+
+
+\end{thebibliography}
 \end{document}

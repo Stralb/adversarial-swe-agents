@@ -1,0 +1,40 @@
+name: Rebuild paper PDF
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'paper/main.tex'
+      - 'paper/assets/**'
+      - '.github/workflows/rebuild-paper.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile paper
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          working_directory: paper
+          texlive_version: '2025'
+          os: debian
+          args: '-pdf -jobname=paper -interaction=nonstopmode -halt-on-error -file-line-error'
+          pre_compile: 'export TEXMFHOME="$PWD/assets/vendor/texmf"'
+      - name: Confirm compiled PDF
+        run: test -s paper/paper.pdf
+      - name: Commit refreshed paper PDF
+        run: |
+          git add -f paper/paper.pdf
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update scanner version records'
+          git push origin HEAD:main

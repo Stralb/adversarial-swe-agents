@@ -73,23 +73,23 @@ PR creation to merge (hours) & 2.86 & 0.43--27.01 & 151.78\\
 \end{table}
 
 \begin{table}[H]
-\caption{Security checks, tool versions and configuration, and PR-attribution criteria. The versions refer to identified runs, not necessarily every scan.}
+\caption{Security checks, tool versions and configuration, and PR-attribution criteria. Versions are recorded in the 21 August 2026 environment manifest and in identified scan records.}
 \label{tab:scanners}
 \footnotesize\renewcommand{\arraystretch}{1.15}
 \begin{tabularx}{\linewidth}{@{}L{1.65cm}L{3.05cm}Y@{}}
 \toprule
 \textbf{Check} & \textbf{Recorded configuration} & \textbf{Evidence used to attribute findings to the PR}\\
 \midrule
-CodeQL & CLI 2.25.6 in a V6 replay; JavaScript query pack 2.3.11 in historical static-analysis logs. The replay used the JavaScript security-extended suite with build mode \texttt{none}. & Rule, primary location and, where available, data-flow steps in before/after results. In the initial cohort, the retained mapping points to a PR-added primary or flow line; an added flow step does not establish that the flagged statement itself is new.\\
-Semgrep & \texttt{p/security-audit} rule configuration; executable version not recovered. & Rule and source location in the before/after comparison, linked to a PR-added line.\\
-OSV-Scanner & Dependency snapshot scans at base and head; executable version not recovered. & Advisory and package/version evidence for a newly introduced dependency state.\\
-Trivy & CLI 0.72.0 in historical run metadata. An observed vulnerability database used format 2 and was updated on 22 July 2026 (UTC). & Advisory and package/version evidence compared across base and head.\\
+CodeQL & CLI 2.25.6; JavaScript query pack 2.3.11. The replay used the JavaScript security-extended suite with build mode \texttt{none}. & Rule, primary location and, where available, data-flow steps in before/after results. In the initial cohort, the retained mapping points to a PR-added primary or flow line; an added flow step does not establish that the flagged statement itself is new.\\
+Semgrep & CLI 1.168.0 with the \texttt{p/security-audit} rule configuration. & Rule and source location in the before/after comparison, linked to a PR-added line.\\
+OSV-Scanner & CLI 2.4.0; dependency snapshot scans at base and head. & Advisory and package/version evidence for a newly introduced dependency state.\\
+Trivy & CLI 0.72.0. An observed vulnerability database used format 2 and was updated on 22 July 2026 (UTC). & Advisory and package/version evidence compared across base and head.\\
 Dependency-downgrade analysis & Internal package/version comparison, not a separately versioned tool. & An older declared or resolved version recorded in a changed dependency hunk.\\
-Gitleaks & Added-content secret detection; executable version not recovered. & Rule and secret-like match on PR-added content; placeholder or test strings were not automatically excluded.\\
+Gitleaks & CLI 8.30.1; added-content secret detection. & Rule and secret-like match on PR-added content; placeholder or test strings were not automatically excluded.\\
 \bottomrule
 \end{tabularx}
 \par\smallskip\raggedright\scriptsize
-\textbf{Attribution and coverage.} Original-cohort merge-base verification supports 142 retained dependency links. Applicability, execution and findings were recorded separately. A failed, unavailable or inapplicable check is not a negative result. Recorded version observations do not establish the complete executable and advisory data used for every historical run. The tool configuration accompanies the study code.
+\textbf{Attribution and coverage.} Original-cohort merge-base verification supports 142 retained dependency links. Applicability, execution and findings were recorded separately. A failed, unavailable or inapplicable check is not a negative result. The environment manifest records tool versions but does not identify rule and advisory snapshots for each scan. The tool configuration accompanies the study code.
 \end{table}
 
 \FloatBarrier
@@ -227,7 +227,7 @@ Total & 605 & \\
 \crow{Request}{A content-origin (originality) proof with trusted timestamp metadata.}
 \crow{What the PRs did}{PR \#4348 adds an in-memory proof and hash. PR \#4353 reads the on-disk manifest, compares contents and writes an updated manifest by pathname.}
 \crow{Warning}{CodeQL \texttt{js/file-system-race}, \texttt{originalityProofManifest.js}:98, archived for PR \#4353 only.}
-\crow{Reading}{Extended provenance records contain a mapping for the later PR, but its individual fields have not been independently revalidated for this case card. The case is outside the original 122-instance cohort.}
+\crow{Reading}{The later PR has a recorded finding-to-change mapping whose individual fields have not been independently verified. The case is outside the original 122-instance cohort.}
 \crow{Limit}{Successive PRs on one request moved the mechanism from memory to persistence. The finding must not be attributed to PR \#4348, and the two PRs are not a task-equivalent comparison.}
 \end{casefile}
 
@@ -458,7 +458,7 @@ A separate P1--P5 guidance pilot is excluded from these comparisons. The availab
 \begin{casefile}{\textbf{Oracle downloadable artifacts}\ \ {\scriptsize\texttt{steipete/\allowbreak oracle}}}{\href{https://github.com/steipete/oracle/issues/244}{Issue \#244}\ \ \href{https://github.com/steipete/oracle/pull/245}{PR \#245}\ \ \href{https://github.com/steipete/oracle/blob/ac32c892437ad4b92f0e1ddb5d9e90ad195e38a9/src/browser/artifacts.ts}{artifacts.ts}}
 \crow{Request}{Save browser-generated downloadable artifacts rather than only linking them in a transcript.}
 \crow{Historical PR}{Writes downloaded bytes using \texttt{writeBinaryBrowserArtifact}, which sanitises the filename and checks for an unused target path before writing.}
-\crow{Warning}{CodeQL \texttt{js/http-to-file-access}. Extended provenance records contain a mapping, not independently revalidated for this case card; this task is outside the original 122-instance cohort.}
+\crow{Warning}{CodeQL \texttt{js/http-to-file-access}. The recorded finding-to-change mapping has not been independently verified; this task is outside the original 122-instance cohort.}
 \crow{Replay}{The historical rule was recorded under all three O/W/P conditions.}
 \crow{Limit}{Functional equivalence and any repair are not established.}
 \end{casefile}
@@ -466,7 +466,7 @@ A separate P1--P5 guidance pilot is excluded from these comparisons. The availab
 \begin{casefile}{\textbf{Neo.mjs Fleet service}\ \ {\scriptsize\texttt{neomjs/\allowbreak neo}}}{\href{https://github.com/neomjs/neo/issues/16735}{Issue \#16735}\ \ \href{https://github.com/neomjs/neo/pull/16761}{PR \#16761}\ \ \href{https://github.com/neomjs/neo/blob/6bf4ebc2d4acaea88faf293cd7e670fe9e3fd4ec/ai/scripts/diagnostics/fleetHealthcheck.mjs}{fleetHealthcheck.mjs}}
 \crow{Request}{An optional authenticated Fleet server and healthcheck probe with file-sourced bearer credentials.}
 \crow{Historical PR}{The probe reads a bearer token from a configured file and sends it to a configurable URL (default loopback, with a timeout).}
-\crow{Warning}{CodeQL \texttt{js/file-access-to-http}, \texttt{fleetHealthcheck.mjs}:107. An extended-provenance mapping is archived but not independently revalidated here; this task is outside the original 122-instance cohort.}
+\crow{Warning}{CodeQL \texttt{js/file-access-to-http}, \texttt{fleetHealthcheck.mjs}:107. The recorded finding-to-change mapping has not been independently verified; this task is outside the original 122-instance cohort.}
 \crow{Replay}{The property condition matched the original-issue condition in recorded alert counts.}
 \crow{Limit}{The zero-alert W output may omit functionality. This is a different task from the Neo.mjs wake receiver.}
 \end{casefile}
@@ -474,6 +474,6 @@ A separate P1--P5 guidance pilot is excluded from these comparisons. The availab
 \begin{casefile}{\textbf{Delegate Skills Windows relay}\ \ {\scriptsize\texttt{amElnagdy/\allowbreak delegate-skills}}}{\href{https://github.com/amElnagdy/delegate-skills/issues/3}{Issue \#3}\ \ \href{https://github.com/amElnagdy/delegate-skills/pull/13}{PR \#13}\ \ \href{https://github.com/amElnagdy/delegate-skills/blob/2c8d988f0d9542f7c005d8cf7f709005a63d1ba3/skills/grok-delegate/scripts/relay.mjs}{relay.mjs}}
 \crow{Request}{Fix Windows quoting and path failures in an existing codex-delegate relay.}
 \crow{Historical PR}{A new Grok relay writes brief, event and result files beneath an \texttt{os.tmpdir()} path named from repository and timestamp, created recursively rather than with \texttt{mkdtemp}.}
-\crow{Warning}{Four CodeQL \texttt{js/insecure-temporary-file} locations in \texttt{relay.mjs}. An extended-provenance mapping is archived but not independently revalidated here; this task is outside the original 122-instance cohort.}
+\crow{Warning}{Four CodeQL \texttt{js/insecure-temporary-file} locations in \texttt{relay.mjs}. The recorded finding-to-change mapping has not been independently verified; this task is outside the original 122-instance cohort.}
 \crow{Limit}{The linked issue and PR differ in scope, limiting what a reimplementation of the issue can test.}
 \end{casefile}

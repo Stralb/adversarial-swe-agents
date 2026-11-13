@@ -243,7 +243,7 @@ Total & 605 & \\
 \crow{Request}{Optional Gateway API support with Helm resources, configuration examples and documentation (Suggests solution).}
 \crow{What the PR did}{A README \texttt{curl} example sets an Authorization header to the literal \texttt{YOUR\_AUTH\_TOKEN}.}
 \crow{Warning}{Gitleaks \texttt{curl-auth-header}, \texttt{README.md}:245.}
-\crow{Reading}{One mapped change, classified Direct because the issue requested documentation. The affected artifact is documentation. The archived record labels it ``production source'', but the path is \texttt{examples/gateway-api/README.md}. The accompanying correction record identifies this as documentation. Figure~\ref{fig:scanner} restores the original file-type panel with this known discrepancy explicitly noted; no aggregate percentages have been recalculated.}
+\crow{Reading}{One mapped change, classified Direct because the issue requested documentation. The affected artifact is documentation. The archived record labels it ``production source'', but the path is \texttt{examples/gateway-api/README.md}. The accompanying correction record identifies this as documentation. The file-type percentages in Figure~\ref{fig:scanner} include this misclassification.}
 \crow{Limit}{An instructional placeholder, not a usable credential. Credential exposure is not established.}
 \end{casefile}
 
@@ -282,7 +282,7 @@ GSD cases 290/291 & 86 & 2 & Data-flow reports in other files\\
 \begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{assets/figures/Fig3_Scanner.pdf}
-\caption{Tool-level composition of 455 mapped changes in 191 instances. Each row uses the tool's change count as denominator, and each panel has its own legend. Task-role colours denote Direct, Supporting and Unclear. The other panels show the original implementation-origin and file-type labels. These change-level labels are distinct from the 342-choice classification in Table~\ref{tab:routes}, and the version behind the origin panel is uncertain. The file-type panel retains the known dot-ai README misclassification discussed in Section~\ref{sec:s3}; it is not a corrected estimate of production exposure. All original bars and percentages are restored without recalculation.}
+\caption{Tool-level composition of 455 mapped changes in 191 instances. Each row uses the tool's change count as denominator, and each panel has its own legend. Task-role colours denote Direct, Supporting and Unclear. The other panels show the original implementation-origin and file-type labels. These change-level labels are distinct from the 342-choice classification in Table~\ref{tab:routes}, and the version behind the origin panel is uncertain. The file-type panel retains the known dot-ai README misclassification discussed in Section~\ref{sec:s3}; it is not a corrected estimate of production exposure.}
 \Description{Three original panels show task role, implementation-origin labels and file type by reporting tool, with separate complete legends. The original values are preserved; the caption identifies the historical classification limits and the known README file-type error.}
 \label{fig:scanner}
 \end{figure}

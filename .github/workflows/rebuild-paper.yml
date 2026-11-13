@@ -36,5 +36,5 @@ jobs:
           fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m 'Update scanner version records'
+          git commit -m "$(git log -1 --format=%s)"
           git push origin HEAD:main

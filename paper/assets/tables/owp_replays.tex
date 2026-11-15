@@ -1,5 +1,5 @@
 \begin{table}[H]
-\caption{Recorded CodeQL alerts in the O/W/P replays. ``All'' means newly recorded alerts relative to the archived baseline; ``Rule'' means alerts sharing the historical rule. Each condition has one archived generation; functional equivalence was not established.}
+\caption{Recorded CodeQL alerts in the O/W/P replays. ``All'' means newly recorded alerts relative to the archived baseline; ``Rule'' means alerts sharing the historical rule. Each condition has one generation; functional equivalence was not tested.}
 \label{tab:replays}
 \centering\small
 \begin{tabular}{@{}lrrrrrr@{}}
@@ -31,5 +31,5 @@ Median patch size (bytes)$^a$ & \multicolumn{2}{c}{10,482.5} & \multicolumn{2}{c
 Smaller than paired O$^a$ & \multicolumn{2}{c}{--} & \multicolumn{2}{c}{9 of 12} & \multicolumn{2}{c}{9 of 12}\\
 \bottomrule
 \end{tabular}
-\par\smallskip\raggedright\footnotesize O/W/P results were linked to archived baseline SARIF records; the historical scans were not rerun. The original-issue OpenAgents output (case 16633-O) recorded zero new alerts but failed the syntax check; this check is a recorded parse, not a functional task-acceptance test. A dash means unavailable, not zero. $^a$Among the 12 complete triples.
+\par\smallskip\raggedright\footnotesize O/W/P results were compared against the original baseline SARIF records. The original-issue OpenAgents output (case 16633-O) recorded zero new alerts but failed the syntax check; this check is a recorded parse, not a functional task-acceptance test. A dash means unavailable, not zero. $^a$Among the 12 complete triples.
 \end{table}

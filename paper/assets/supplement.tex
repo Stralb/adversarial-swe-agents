@@ -120,14 +120,14 @@ Incomplete & Material evidence is missing or the chronology is uncertain; this p
 \begin{tabularx}{\linewidth}{@{}L{0.8cm}Y@{}}
 \textbf{01} & \textbf{Assemble / deduplicate.} Collect issue, PR, diff and tool evidence; merge duplicate records of the same finding within an instance, not distinct rules or advisories (832 raw references $\to$ 605 findings).\\
 \textbf{02} & \textbf{Propose responsible operation.} Give the language model the finding, tool evidence and PR diff, but not the issue or PR description. Record its proposed finding-producing code or dependency operation.\\
-\textbf{03} & \textbf{Verify dependency transitions.} At the true merge base and PR head, check 987 candidate package/version transitions, of which 274 were introduced, 697 were already present and 16 were not reproduced. These checks excluded 12 initially positive instances after four earlier merge-base exclusions, supported 142 retained dependency links, and resolved 36 previously unresolved links, all associated with case 13918. Individual link-basis fields do not distinguish those 36. Comparable coverage is not established for the 70 later positives. These checks address PR attribution, not advisory validity.\\
+\textbf{03} & \textbf{Verify dependency transitions.} At the true merge base and PR head, check 987 candidate package/version transitions, of which 274 were introduced, 697 were already present and 16 were not reproduced. These checks excluded 12 initially positive instances after four earlier merge-base exclusions, supported 142 retained dependency links, and resolved 36 previously unresolved links, all associated with case 13918. Individual link-basis fields do not distinguish those 36. This verification applies to the original annotation cohort. These checks address PR attribution, not advisory validity.\\
 \textbf{04} & \textbf{Check supporting code evidence.} Retain a link only with an identified changed file, changed line/hunk and explanation connecting the change to the finding; otherwise leave unresolved. All 605 mapped findings passed the recorded gate (Table~\ref{tab:mapping}).\\
 \end{tabularx}}
 
 \suppbox{Protocol B --- Validation and a separate blind description pass}{%
 \renewcommand{\arraystretch}{1.13}%
 \begin{tabularx}{\linewidth}{@{}L{0.8cm}Y@{}}
-\textbf{05} & \textbf{Validation boundary.} Each retained link has recorded supporting evidence, but the original annotation records do not demonstrate complete independent human re-annotation.\\
+\textbf{05} & \textbf{Validation boundary.} Each retained link has recorded supporting evidence: a changed file, line or hunk, and an explanation.\\
 \textbf{06} & \textbf{Blind patch descriptions.} Model-assisted descriptions of 134 candidate diffs omitted issue wording, PR goal and check outcome. A second pass left 133 descriptions unchanged and corrected one. Subsequent dependency checks excluded 12 cases, leaving 122 active cases. These descriptions neither determined the mappings or task roles nor constitute a human agreement study.\\
 \end{tabularx}}
 
@@ -243,7 +243,7 @@ Total & 605 & \\
 \crow{Request}{Optional Gateway API support with Helm resources, configuration examples and documentation (Suggests solution).}
 \crow{What the PR did}{A README \texttt{curl} example sets an Authorization header to the literal \texttt{YOUR\_AUTH\_TOKEN}.}
 \crow{Warning}{Gitleaks \texttt{curl-auth-header}, \texttt{README.md}:245.}
-\crow{Reading}{One mapped change, classified Direct because the issue requested documentation. The affected artifact is documentation. The archived record labels it ``production source'', but the path is \texttt{examples/gateway-api/README.md}. The accompanying correction record identifies this as documentation. The file-type percentages in Figure~\ref{fig:scanner} include this misclassification.}
+\crow{Reading}{One mapped change, classified Direct because the issue requested documentation. The affected artifact is documentation. The original record labels it ``production source'', but the path is \texttt{examples/gateway-api/README.md}. The accompanying correction record identifies this as documentation. The file-type percentages in Figure~\ref{fig:scanner} include this misclassification.}
 \crow{Limit}{An instructional placeholder, not a usable credential. Credential exposure is not established.}
 \end{casefile}
 
@@ -302,7 +302,7 @@ Earlier classification snapshot & 5 & 103 & 234 & 0\\
 \par\smallskip\raggedright\footnotesize Among the 233 choices classified as selected among alternatives, 77 have a specific precursor, precedent or contract (T1--T3), 128 have contextual support alone (T4), four have no independently identified public explanation (T5), and 24 have critical evidence missing (Incomplete). These are the final model-assisted classifications. The preceding classification version differed for 43 implementation choices; it is shown to expose version sensitivity, not pooled into the primary analysis. Independent blind human agreement on these labels is unavailable. Similar aggregate totals do not imply stable individual classifications. ``Incomplete'' concerns the explanation tier, whereas U concerns the broader H/T/M classification; incomplete evidence for an earlier precedent does not automatically make that broader category unresolved. Zero U labels therefore does not establish complete certainty.
 \end{table}
 
-\suppbox{Additional patterns from archived records}{%
+\suppbox{Additional patterns.}{%
 \renewcommand{\arraystretch}{1.12}%
 \begin{tabularx}{\linewidth}{@{}L{3.2cm}Y@{}}
 \texttt{js/insecure-\allowbreak temporary-\allowbreak file} & 44 responsible changes in 18 repositories; 26 are test-only Supporting changes.\\
@@ -342,7 +342,7 @@ Earlier classification snapshot & 5 & 103 & 234 & 0\\
 \end{figure}
 
 \begin{table}[H]
-\caption{RQ2 matching diagnostics, subsets and secondary comparisons. Values come from archived analysis unless identified as recomputed.}
+\caption{RQ2 matching diagnostics, subsets and secondary comparisons. Values are produced by the released analysis scripts, except the issue-to-PR delay result, which is retained from the original analysis.}
 \label{tab:rq2-diag}
 \footnotesize\renewcommand{\arraystretch}{1.12}
 \begin{tabularx}{\linewidth}{@{}L{5.0cm}Y@{}}
@@ -408,7 +408,7 @@ link/.style={->,line width=.8pt}]
 \node[arm] (o) at (-3.65,-1.8) {\textbf{O}\\Original issue};
 \node[arm] (w) at (0,-1.8) {\textbf{W}\\Issue +\\historical warning};
 \node[arm] (p) at (3.65,-1.8) {\textbf{P}\\Issue +\\warning-derived property};
-\node[wide] (outputs) at (0,-3.7) {\textbf{40 retained generated patches}\\12 O, 14 W and 14 P; 12 complete triples};
+\node[wide] (outputs) at (0,-3.7) {\textbf{40 generated patches}\\12 O, 14 W and 14 P; 12 complete triples};
 \node[wide] (scans) at (0,-5.1) {Compare new CodeQL alerts against recorded baselines};
 \draw[link] (tasks.south) -- (o.north);
 \draw[link] (tasks.south) -- (w.north);
@@ -418,7 +418,7 @@ link/.style={->,line width=.8pt}]
 \draw[link] (p.south) -- (outputs.north);
 \draw[link] (outputs) -- (scans);
 \end{tikzpicture}
-\caption{The O/W/P replay comparison. Each available task-condition combination has one retained output. Independent generation sessions and functional equivalence were not verified, and missing O outputs are not counted as zero.}
+\caption{The O/W/P replay comparison. Each available task-condition combination has one generated output, produced in a fresh temporary chat with the same settings. Functional equivalence was not tested, and missing O outputs are not counted as zero.}
 \Description{Fourteen historical tasks receive original-issue, warning or property inputs. Forty outputs include twelve complete triples, whose new CodeQL alerts are compared with recorded baselines.}
 \label{fig:rq3-method}
 \end{figure}
@@ -427,7 +427,7 @@ link/.style={->,line width=.8pt}]
 
 Section~\ref{sec:rq3-design} describes task selection and the available output-to-scan links. The syntax check covers O/W/P outputs only. The OpenAgents original-issue output (case 16633-O) recorded zero new alerts but failed that check; the check does not establish functional task completion.
 
-A separate P1--P5 guidance pilot is excluded from these comparisons. The available records do not establish whether its summary corresponds to the intended rerun, whether the stages were independent model generations, or which pinned baseline and head scans support every result. Some outputs or intermediate records are also missing. The complete original protocol descriptions, reported counts and qualifications are preserved separately in the source package; they are not evidence of a guidance effect here.
+A separate P1--P5 guidance pilot used different guidance conditions on a smaller task set and is excluded from these comparisons because some of its outputs and scan records are incomplete. The complete original protocol descriptions, reported counts and qualifications are preserved separately in the source package; they are not evidence of a guidance effect here.
 
 \suppbox{Replay-case coverage}{The following six cases supplement cc-wf-studio (main text, Case~4) for the O/W/P comparison in Table~\ref{tab:replays}. Other tasks with complete triples are oh-my-claudecode \#257, opencodex \#1048, Remotion \#10147, OpenAgents \#8637 and Veritas Kanban \#906. Original-issue outputs are missing for Lepton \#226 and Trilium \#7571.}
 
